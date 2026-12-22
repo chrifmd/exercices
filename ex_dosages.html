@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dosages acide-base : correction interactive</title>
+<meta name="claude:search" content="Correction interactive en français de quatre exercices de dosage acide-base (Bac Maths). On déplace un curseur sur les courbes de pH, puis on révèle indices et solutions question par question. Titrage, équivalence, pKa, indicateur coloré, dilution.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f6f8fb;--card:#fff;--ink:#17243a;--mute:#56657c;--line:#d5dde9;--a:#3154c4;--b:#13805a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121a29;--card:#1a2437;--ink:#e8eef9;--mute:#a3b0c6;--line:#32405a;--a:#8ea8ff;--b:#56d3a0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121a29;--card:#1a2437;--ink:#e8eef9;--mute:#a3b0c6;--line:#32405a;--a:#8ea8ff;--b:#56d3a0}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1rem}h1,h2{font-family:Georgia,serif;line-height:1.2}
+.ph{height:10px;border-radius:5px;background:linear-gradient(90deg,#d7263d,#f08a24,#f2d024,#4caf50,#1fa8a0,#3154c4,#6b2fa0)}
+nav{display:flex;gap:.5rem;margin:1rem 0}button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.35rem .8rem;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 -3px var(--a)}
+svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:8px}
+svg text{fill:var(--mute);font-size:12px}input[type=range]{width:100%}
+.q{border-top:1px solid var(--line);padding:1rem 0}.q p{margin:.3rem 0}.sol,.hint{display:none;background:var(--card);border-left:4px solid var(--a);padding:.5rem .9rem;margin-top:.6rem;overflow-x:auto}
+.hint{border-color:#f08a24}.on{display:block}.q button{margin:.3rem .3rem 0 0;font-size:.9rem}
+output{display:block;font-weight:600}
+a{color:var(--a)}.back{display:inline-block;margin-bottom:.5rem;border:1px solid var(--line);border-radius:6px;padding:.35rem .8rem;background:var(--card);text-decoration:none}
+#top{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:3rem;height:3rem;padding:0;border-radius:50%;font-size:1.4rem;border-color:var(--a)}
+footer{text-align:center;color:var(--mute);border-top:1px solid var(--line);padding:1rem 0 4rem}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body><main>
+<a class="back" href="page_exercices.html">Retour à la page exercices</a>
+<h1>Dosages acide-base</h1><div class="ph"></div>
+<p>Bac Maths, 25 °C, K<sub>e</sub> = 10<sup>−14</sup>. Cherche d’abord, demande un indice, puis vérifie.</p>
+<nav><button id="t1">Exercice 1</button><button id="t2">Exercice 2</button><button id="t3">Exercice 3</button><button id="t4">Exercice 4</button></nav>
+<div id="intro"></div>
+<div id="graph"></div>
+<input type="range" id="v" min="0" max="18" step="0.1" value="0" aria-label="Volume de solution versé en mL">
+<output id="out"></output>
+<div id="marks"></div>
+<p id="score"></p>
+<div id="qs"></div>
+<footer>simphysique.tn - chrif.md@gmail.com</footer>
+</main>
+<button id="top" type="button" aria-label="Remonter en haut de la page" onclick="document.querySelector('main').scrollIntoView({behavior:'smooth',block:'start'})">↑</button>
+<script>
+const $=id=>document.getElementById(id);
+const ex={
+1:{max:18,curves:[{c:.028,ka:10**-4.1,col:'var(--a)',n:'Vitamine C'}],cb:.02,m:[['Départ',0],['Demi-équivalence',7],['Équivalence',14]],q:[
+['1) Schéma annoté du dispositif','Quatre éléments, plus la sonde.',`<svg viewBox="0 0 320 250" role="img" aria-label="Montage du dosage pH-métrique"><g fill="none" stroke="var(--ink)" stroke-width="2"><path d="M95 10V105L100 118V135M110 10V105L105 118"/><path d="M93 110h20"/><path d="M60 140V205H150V140"/><path d="M128 125V190"/><path d="M128 125Q128 100 215 140"/><rect x="215" y="125" width="70" height="40"/><rect x="50" y="207" width="115" height="28"/><path d="M90 198h30" stroke-width="6"/></g><path d="M62 170H148V203H62Z" fill="#f2d02455"/><text x="115" y="25">Burette graduée (NaOH)</text><text x="222" y="180">pH-mètre</text><text x="140" y="100">Sonde</text><text x="2" y="150">Bécher</text><text x="2" y="185">Solution (S)</text><text x="172" y="225">Agitateur magnétique</text></svg>`],
+['2) Acide faible et base forte ?','Compte les points d’inflexion et regarde le pH à l’équivalence.','La courbe présente <b>deux points d’inflexion</b> et le pH à l’équivalence est <b>supérieur à 7</b> : l’acide est faible et la base forte.'],
+['3a) Équation du dosage','L’acide cède un proton à OH⁻.','C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> + OH⁻ → C<sub>6</sub>H<sub>7</sub>O<sub>6</sub>⁻ + H<sub>2</sub>O'],
+['3b) La réaction est-elle totale ?','Calcule τ<sub>f</sub> pour V<sub>B</sub> = 6 mL.','À V<sub>B</sub> = 6 mL, pH ≈ 4, donc [OH⁻] = 10<sup>−10</sup> mol/L.<br>x<sub>max</sub> = C<sub>B</sub>V<sub>B</sub> = 1,2·10<sup>−4</sup> mol (OH⁻ limitant).<br>x<sub>f</sub> = x<sub>max</sub> − [OH⁻](V<sub>A</sub>+V<sub>B</sub>) = 1,2·10<sup>−4</sup> − 1,6·10<sup>−12</sup>.<br>τ<sub>f</sub> = x<sub>f</sub>/x<sub>max</sub> ≈ 1 : <b>réaction totale</b>.'],
+['4a) Point d’équivalence E','Méthode des tangentes parallèles.','Par la méthode des tangentes : <b>E (V<sub>BE</sub> = 14 mL ; pH<sub>E</sub> ≈ 8)</b>.'],
+['4b) Caractère du mélange à l’équivalence','Quelles espèces restent ?','pH<sub>E</sub> > 7 : mélange <b>basique</b>. Na⁺ est inerte, tandis que l’ion ascorbate est une base faible :<br>C<sub>6</sub>H<sub>7</sub>O<sub>6</sub>⁻ + H<sub>2</sub>O ⇌ C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> + OH⁻'],
+['5) pKa du couple','Que vaut le pH à V<sub>BE</sub>/2 ?','À la demi-équivalence (V<sub>B</sub> = 7 mL), pH = pKa, donc <b>pKa ≈ 4,1</b>.'],
+['6a) Quantité n<sub>A</sub> dans 10 mL','À l’équivalence, n<sub>A</sub> = n<sub>B</sub>.','n<sub>A</sub> = C<sub>B</sub>V<sub>BE</sub> = 2·10<sup>−2</sup> × 14·10<sup>−3</sup> = <b>2,8·10<sup>−4</sup> mol</b>'],
+['6b) Masse dans un comprimé','Le comprimé est dissous dans 100 mL.','Dans 100 mL : n = 10 n<sub>A</sub> = 2,8·10<sup>−3</sup> mol.<br>m = n·M = 2,8·10<sup>−3</sup> × 176 ≈ <b>493 mg</b>.<br>L’écart avec 500 mg est d’environ 1,4 % : l’indication « C500 » est justifiée.']]},
+2:{max:16,curves:[{c:.01,ka:1e9,col:'var(--a)',n:'(1) HA₁'},{c:.01,ka:10**-4.8,col:'var(--b)',n:'(2) HA₂'}],cb:.01,m:[['Départ',0],['Demi-équivalence',5],['Équivalence',10]],q:[
+['1a) HA₁ est-il fort ?','Points d’inflexion et pH<sub>E</sub>.','La courbe (1) a <b>un seul point d’inflexion</b> et pH<sub>E</sub> = 7 : HA<sub>1</sub> est un acide fort.'],
+['1b) Concentration C₁','Lis le pH initial.','Acide fort : C<sub>1</sub> = 10<sup>−pH₀</sup> = 10<sup>−2</sup> mol/L (pH<sub>0</sub> = 2).'],
+['1c) Équation, réaction totale ?','K = 1/K<sub>e</sub>.','H<sub>3</sub>O⁺ + OH⁻ → 2 H<sub>2</sub>O<br>K = 1/K<sub>e</sub> = 10<sup>14</sup> > 10<sup>4</sup> : réaction totale.'],
+['1d) Concentration C<sub>B</sub>','C<sub>1</sub>V<sub>A</sub> = C<sub>B</sub>V<sub>BE</sub>','V<sub>BE</sub> = 10 mL, donc C<sub>B</sub> = C<sub>1</sub>V<sub>A</sub>/V<sub>BE</sub> = <b>10<sup>−2</sup> mol/L</b>.'],
+['2a) HA₂ est-il faible ?','Compare avec la courbe (1).','La courbe (2) a <b>deux points d’inflexion</b> et pH<sub>E</sub> ≈ 8,2 > 7 : HA<sub>2</sub> est faible.'],
+['2b) Montrer que C₂ = C₁','Compare les volumes équivalents.','Même V<sub>A</sub>, même C<sub>B</sub> et même V<sub>BE</sub> = 10 mL : C<sub>2</sub> = C<sub>B</sub>V<sub>BE</sub>/V<sub>A</sub> = C<sub>1</sub> = 10<sup>−2</sup> mol/L.'],
+['2c) pKa de HA₂','Demi-équivalence.','À V<sub>B</sub> = 5 mL, pH = <b>pKa ≈ 4,8</b>.'],
+['2d) Équation du dosage','HA₂ réagit avec OH⁻.','HA<sub>2</sub> + OH⁻ → A<sub>2</sub>⁻ + H<sub>2</sub>O'],
+['2e) Nature du mélange à l’équivalence','Que fait A₂⁻ dans l’eau ?','A<sub>2</sub>⁻ + H<sub>2</sub>O ⇌ HA<sub>2</sub> + OH⁻ (Na⁺ inerte) : le mélange est <b>basique</b>.'],
+['3) Quel indicateur coloré ?','La zone de virage doit contenir pH<sub>E</sub>.','La <b>phénolphtaléine</b> : sa zone 8,2 – 10 contient pH<sub>E</sub> ≈ 8,2 (à sa limite inférieure).'],
+['4a) pH<sub>E</sub> augmente ou diminue ?','La dilution agit sur [A₂⁻].','pH<sub>E</sub> = 7 + ½ (pKa + log C), où C = [A<sub>2</sub>⁻] à l’équivalence. L’eau fait baisser C : pH<sub>E</sub> <b>diminue</b> de 0,2. V<sub>BE</sub> reste égal à 10 mL.'],
+['4b) Calculer V<sub>e</sub>','Écris pH<sub>E</sub> − pH′<sub>E</sub> = 0,2.','½ log[(V<sub>A</sub>+V<sub>e</sub>+V<sub>BE</sub>)/(V<sub>A</sub>+V<sub>BE</sub>)] = 0,2<br>(20 + V<sub>e</sub>)/20 = 10<sup>0,4</sup> ≈ 2,51<br><b>V<sub>e</sub> ≈ 30 mL</b><div style="margin-top:.6rem">Essaie : V<sub>e</sub> = <span id="ve">0</span> mL<input type="range" min="0" max="60" value="0" oninput="dil(+this.value)"><output id="dr">pH à l’équivalence : 8,25</output></div>']]}};
+const en={1:[`<h2>Exercice 1</h2><p>L’acide ascorbique C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>, couramment dénommé vitamine C, se trouve en pharmacie sous forme de comprimés de « vitamine C500 ». On dissout complètement un comprimé de « vitamine C500 » dans 100 mL d’eau distillée, on obtient ainsi une solution (S).</p><p>On prélève, à 25 °C, un volume V<sub>A</sub> = 10 mL de la solution (S) que l’on dose avec une solution aqueuse d’hydroxyde de sodium (NaOH) de concentration molaire C<sub>B</sub> = 2·10<sup>−2</sup> mol·L<sup>−1</sup>. Après chaque ajout d’un volume V<sub>B</sub> on note le pH du mélange réactionnel. Les mesures ont permis de tracer la courbe pH = f(V<sub>B</sub>) ci-dessous.</p>`,
+'1) Faire le schéma annoté du dispositif utilisé dans cette expérience.',
+'2) Montrer graphiquement qu’il s’agit d’une réaction entre une solution d’un acide faible et une solution d’une base forte.',
+'3) a- Écrire l’équation de la réaction chimique qui se produit au cours du dosage de la solution de l’acide ascorbique par la solution d’hydroxyde de sodium.',
+'3) b- Montrer que cette réaction chimique est totale.',
+'4) a- Déterminer graphiquement le point E d’équivalence acido-basique.',
+'4) b- Déduire le caractère du mélange à l’équivalence. Justifier qualitativement ce résultat.',
+'5) Déterminer la valeur du pKa du couple (acide/base) associé à l’acide ascorbique.',
+'6) a- Calculer le nombre de moles n<sub>A</sub> d’acide ascorbique contenu dans les 10 mL de solution (S).',
+'6) b- En déduire la masse m, en mg, d’acide ascorbique contenu dans un comprimé. Justifier l’indication du fabricant « vitamine C500 ». On donne M = 176 g·mol<sup>−1</sup>.'],
+2:[`<h2>Exercice 2</h2><p>On introduit dans deux béchers un même volume V<sub>A1</sub> = V<sub>A2</sub> = 10 mL de deux solutions aqueuses (S<sub>1</sub>) et (S<sub>2</sub>) de deux acides HA<sub>1</sub> et HA<sub>2</sub> de concentrations molaires respectives C<sub>1</sub> et C<sub>2</sub>. À l’aide d’un pH-mètre préalablement étalonné, on suit la variation du pH de chaque solution au cours de l’addition progressive d’une solution aqueuse d’hydroxyde de sodium NaOH de molarité C<sub>B</sub>, contenue dans une burette. La courbe (1) correspond au dosage de HA<sub>1</sub> et la courbe (2) à celui de HA<sub>2</sub>.</p>`,
+'1) a) En examinant la courbe (1), montrer que HA<sub>1</sub> est un acide fort.',
+'1) b) Déterminer la concentration molaire C<sub>1</sub> de la solution (S<sub>1</sub>).',
+'1) c) Écrire l’équation de la réaction de dosage. Montrer qu’elle est totale.',
+'1) d) En déduire la molarité C<sub>B</sub> de la solution d’hydroxyde de sodium.',
+'2) a) En examinant la courbe (2), montrer que HA<sub>2</sub> est un acide faible.',
+'2) b) Montrer que les deux acides sont de même concentration molaire : C<sub>2</sub> = C<sub>1</sub>.',
+'2) c) Déterminer la valeur du pKa du couple correspondant à l’acide faible HA<sub>2</sub>.',
+'2) d) Écrire l’équation de la réaction du dosage.',
+'2) e) Interpréter la nature acido-basique du mélange à l’équivalence.',
+'3) Au lieu du suivi pH-métrique, on réalise un dosage utilisant un indicateur coloré de pH. Lequel serait le plus approprié pour le dosage de l’acide faible ? Justifier.<br>Zones de virage : hélianthine 3,1 – 4,4 ; bleu de bromothymol 6 – 7,6 ; phénolphtaléine 8,2 – 10.',
+'4) On refait l’expérience en ajoutant un volume V<sub>e</sub> d’eau au volume V<sub>A2</sub>, on constate que le pH à l’équivalence varie de 0,2.<br>a- Dire s’il s’agit d’une diminution ou d’une augmentation.',
+'4) b- Calculer V<sub>e</sub>.']};
+function add(n,intro,o,Q){en[n]=[intro,...Q.map(q=>q[0])];ex[n]={...o,q:Q}}
+add(3,`<h2>Exercice 3</h2><p>Par addition progressive d’une solution (S<sub>b</sub>) de NaOH (C<sub>b</sub> = 0,1 mol·L<sup>−1</sup>), trois élèves étudient l’évolution du pH de V<sub>a</sub> = 20 mL d’une solution (S<sub>a1</sub>) d’acide éthanoïque CH<sub>3</sub>COOH (C<sub>a</sub> = 0,1 mol·L<sup>−1</sup>), puis d’un même volume d’une solution (S<sub>a2</sub>) d’acide méthanoïque HCOOH de même concentration. Ils obtiennent les courbes (1) et (2).</p>`,
+{max:40,st:4,cb:.1,curves:[{c:.1,va:20,ka:10**-4.8,col:'var(--a)',n:'(1) éthanoïque'},{c:.1,va:20,ka:10**-3.8,col:'var(--b)',n:'(2) méthanoïque'}],m:[['Départ',0],['Demi-équivalence',10],['Équivalence',20],['Après',30]]},[
+['1) Montrer par trois méthodes graphiques différentes que l’acide éthanoïque est faible.','pH initial, allure, équivalence.','• pH<sub>0</sub> = 2,9 > −log C<sub>a</sub> = 1.<br>• La courbe (1) présente deux points d’inflexion.<br>• pH<sub>E</sub> = 8,75 > 7.'],
+['2a) Définir l’équivalence acido-basique.','Pense aux proportions.','L’acide et la base sont mélangés dans les proportions stœchiométriques : C<sub>a</sub>V<sub>a</sub> = C<sub>b</sub>V<sub>bE</sub>.'],
+['2b) Vérifier par la méthode des tangentes les coordonnées de E<sub>1</sub>.','Deux tangentes parallèles de part et d’autre du saut, puis la parallèle équidistante.','La parallèle équidistante coupe la courbe en <b>E<sub>1</sub> (20 mL ; 8,75)</b>.'],
+['2c) Écrire l’équation de la réaction qui se produit au point d’équivalence E<sub>1</sub>.','Distingue la réaction de dosage et l’équilibre final.','Dosage : CH<sub>3</sub>COOH + OH⁻ → CH<sub>3</sub>COO⁻ + H<sub>2</sub>O.<br>À E<sub>1</sub> : CH<sub>3</sub>COO⁻ + H<sub>2</sub>O ⇌ CH<sub>3</sub>COOH + OH⁻, d’où le pH basique.'],
+['3a) Relever les coordonnées du point de demi-équivalence D<sub>1</sub>.','V<sub>bE</sub>/2.','<b>D<sub>1</sub> (10 mL ; 4,8)</b>, donc pKa<sub>1</sub> = 4,8.'],
+['3b) Que peut-on dire de [CH<sub>3</sub>COOH] et [CH<sub>3</sub>COO⁻] au voisinage de D<sub>1</sub> ? La solution est-elle tampon ?','La moitié de l’acide a réagi.','[CH<sub>3</sub>COOH] ≈ [CH<sub>3</sub>COO⁻] : la solution est <b>tampon</b>.'],
+['3c) Donner les propriétés chimiques d’une solution tampon.','Que devient son pH ?','Son pH varie très peu par ajout modéré d’acide ou de base, ou par dilution modérée.'],
+['4a) Le premier élève compare les pH avant l’ajout de la base. Classer les acides par force croissante.','Même concentration.','2,4 < 2,9 à concentration égale : <b>CH<sub>3</sub>COOH < HCOOH</b>.'],
+['4b) Le second compare les pH à la demi-équivalence. Classement et justification.','pH = pKa.','pKa<sub>2</sub> = 3,8 < pKa<sub>1</sub> = 4,8. Plus le pKa est petit, plus l’acide est fort : <b>CH<sub>3</sub>COOH < HCOOH</b>.'],
+['4c) Le troisième étudie les pH à l’équivalence. Classement et justification.','Compare les bases conjuguées.','8,75 > 8,25 : CH<sub>3</sub>COO⁻ est une base plus forte que HCOO⁻, donc son acide est plus faible : <b>CH<sub>3</sub>COOH < HCOOH</b>.'],
+['5) Au-delà de l’équivalence les courbes sont confondues. Interpréter.','Qui impose le pH ?','L’excès d’OH⁻, apporté par la base forte, impose le pH. Il est identique dans les deux cas et les bases faibles ont un effet négligeable.'],
+['6a) On ajoute V<sub>e</sub> d’eau à 20 mL de (S<sub>a1</sub>) et on dose par (S<sub>b</sub>). Le pH à l’équivalence diffère de 0,2 de 8,75. Diminution ou augmentation ?','Effet de la dilution sur [CH<sub>3</sub>COO⁻].','pH<sub>E</sub> = 7 + ½ (pKa + log C). C diminue, donc c’est une <b>diminution</b> (8,55).'],
+['6b) À l’équivalence, le volume de (S<sub>b</sub>) reste-t-il égal à 20 mL ?','La quantité d’acide change-t-elle ?','Oui : la dilution ne change pas n<sub>a</sub>, donc <b>V<sub>bE</sub> = 20 mL</b>.'],
+['6c) La base CH<sub>3</sub>COO⁻ réagit faiblement avec l’eau à l’équivalence. Déterminer V<sub>e</sub>.','Écris la différence des deux pH<sub>E</sub>.','½ log[(40 + V<sub>e</sub>)/40] = 0,2, donc (40 + V<sub>e</sub>)/40 = 10<sup>0,4</sup> et <b>V<sub>e</sub> ≈ 60 mL</b>.'],
+['6d) Le pH au point D<sub>1</sub> reste invariable pour la solution diluée. Interpréter.','pH à la demi-équivalence.','En D<sub>1</sub>, pH = pKa, indépendant de la concentration : c’est l’effet d’une solution tampon vis-à-vis d’une dilution modérée.']]);
+add(4,`<h2>Exercice 4</h2><p>Un flacon commercial d’une solution (S<sub>0</sub>) de soude, de concentration C<sub>0</sub>, indique : 19 % en masse de soude, V = 50 mL et m<sub>0</sub> = 60 g. On veut vérifier ce pourcentage. On prépare (S<sub>1</sub>), de volume 1 L et de concentration C<sub>1</sub> = C<sub>0</sub>/50. On dose V<sub>B</sub> = 10 mL de (S<sub>1</sub>) par l’acide chlorhydrique (C<sub>A</sub> = 0,1 mol·L<sup>−1</sup>). M(Cl) = 35,5 ; M(Na) = 23 ; M(O) = 16 ; M(H) = 1 g·mol<sup>−1</sup>.</p>`,
+{max:20,x:'Va',cb:.1,curves:[{c:.114,base:1,ka:1e9,col:'var(--a)',n:'Soude (S₁)'}],m:[['Départ',0],['9,5 mL',9.5],['Équivalence',11.4],['20 mL',20]]},[
+['1) Déterminer le volume V<sub>0</sub> de (S<sub>0</sub>) nécessaire pour préparer (S<sub>1</sub>).','La dilution conserve la quantité de soude.','C<sub>0</sub>V<sub>0</sub> = C<sub>1</sub>V<sub>1</sub>, donc V<sub>0</sub> = V<sub>1</sub>/50 = <b>20 mL</b>.'],
+['2a) Faire un schéma annoté du dispositif du dosage.','L’acide est dans la burette.',ex[1].q[0][2].replace('(NaOH)','(HCl)').replace('(S)','(S₁)')],
+['2b) Justifier que la forme de la courbe permet d’identifier la nature de la base.','Points d’inflexion.','Un seul point d’inflexion et pH<sub>E</sub> = 7 : la soude est une <b>base forte</b>.'],
+['2c) Écrire l’équation bilan et montrer que la réaction est totale.','K = 1/K<sub>e</sub>.','H<sub>3</sub>O⁺ + OH⁻ → 2 H<sub>2</sub>O ; K = 10<sup>14</sup> > 10<sup>4</sup> : totale.'],
+['2d) Déterminer les coordonnées du point d’équivalence.','Méthode des tangentes.','<b>E (11,4 mL ; 7)</b>.'],
+['3a) Justifier la nature du pH à l’équivalence.','Quels ions restent ?','Na⁺ et Cl⁻ sont inertes : la solution est <b>neutre</b>, pH = 7.'],
+['3b) Calculer C<sub>1</sub> et déduire C<sub>0</sub>.','C<sub>1</sub>V<sub>B</sub> = C<sub>A</sub>V<sub>AE</sub>','C<sub>1</sub> = 0,1 × 11,4/10 = <b>0,114 mol/L</b> ; C<sub>0</sub> = 50 C<sub>1</sub> = <b>5,7 mol/L</b>.'],
+['4a) Déterminer la masse de soude contenue dans 50 mL du flacon.','M(NaOH) = 40 g/mol.','m = C<sub>0</sub>VM = 5,7 × 0,05 × 40 = <b>11,4 g</b>.'],
+['4b) Déduire le pourcentage massique et le comparer à l’indication.','Divise par m<sub>0</sub>.','11,4/60 = <b>19 %</b> : en accord avec le flacon.'],
+['5a) Déterminer les concentrations des espèces après ajout de 9,5 mL d’acide.','OH⁻ est encore en excès ; volume total 19,5 mL.','[Na⁺] ≈ 5,85·10<sup>−2</sup><br>[Cl⁻] ≈ 4,87·10<sup>−2</sup><br>[OH⁻] ≈ 9,7·10<sup>−3</sup><br>[H<sub>3</sub>O⁺] ≈ 1,0·10<sup>−12</sup> (en mol/L).'],
+['5b) Calculer la masse de sel formé.','Cl⁻ est le réactif limitant.','n(NaCl) = 9,5·10<sup>−4</sup> mol ; m = 9,5·10<sup>−4</sup> × 58,5 ≈ <b>5,6·10<sup>−2</sup> g</b>.'],
+['6) Déterminer le pH pour V<sub>A</sub> = 20 mL.','H<sub>3</sub>O⁺ en excès.','[H<sub>3</sub>O⁺] = (2·10<sup>−3</sup> − 1,14·10<sup>−3</sup>)/0,030 ≈ 2,87·10<sup>−2</sup> mol/L, donc <b>pH ≈ 1,54</b>.']]);
+function dil(x){$('ve').textContent=x;$('dr').textContent='pH à l’équivalence : '+(7+.5*(4.8+Math.log10(1e-4/((20+x)/1000)))).toFixed(2).replace('.',',')}
+function pH(k,v,cb){const va=k.va||10,t=va+v;let na=cb*v/t,ca=k.c*va/t;if(k.base)[na,ca]=[ca,na];let lo=0,hi=14;for(let i=0;i<50;i++){const p=(lo+hi)/2,h=10**-p;h+na-ca*k.ka/(k.ka+h)-1e-14/h>0?lo=p:hi=p}return lo}
+let cur=1,seen=new Set;
+const fr=(x,d=1)=>x.toFixed(d).replace('.',',');
+function draw(){const e=ex[cur],v=+$('v').value,X=a=>40+a/e.max*540,Y=p=>320-p*22;
+let s='<svg viewBox="0 0 600 350" role="img" aria-label="Courbes de dosage">';
+for(let p=0;p<=14;p+=2)s+=`<path d="M40 ${Y(p)}H580" stroke="var(--line)"/><text x="15" y="${Y(p)+4}">${p}</text>`;
+for(let a=0;a<=e.max;a+=e.st||2)s+=`<path d="M${X(a)} 12V320" stroke="var(--line)"/><text x="${X(a)-5}" y="338">${a}</text>`;
+let o=[];e.curves.forEach((k,i)=>{let d='';for(let a=0;a<=e.max+.001;a+=.05)d+=(d?'L':'M')+X(a)+' '+Y(pH(k,a,e.cb));const y=pH(k,v,e.cb);o.push(k.n+' : pH ≈ '+fr(y));
+s+=`<path d="${d}" fill="none" stroke="${k.col}" stroke-width="3"/><circle cx="${X(v)}" cy="${Y(y)}" r="6" fill="${k.col}"/><text x="${60+i*110}" y="28" style="fill:${k.col}">${k.n}</text>`});
+$('graph').innerHTML=s+'<text x="10" y="12">pH</text><text x="530" y="348">'+(e.x||'Vb')+' (mL)</text></svg>';
+$('out').textContent=(e.x||'Vb')+' = '+fr(v)+' mL. '+o.join(' ; ')}
+function score(){$('score').textContent='Solutions consultées : '+seen.size+' / '+ex[cur].q.length}
+function show(n){cur=n;seen=new Set;[1,2,3,4].forEach(i=>$('t'+i).setAttribute('aria-pressed',i==n));
+const e=ex[n];$('intro').innerHTML=en[n][0];$('v').max=e.max;$('v').value=0;$('marks').innerHTML='';
+e.m.forEach(([l,a])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{$('v').value=a;draw()};$('marks').append(b,' ')});
+$('qs').innerHTML='';e.q.forEach(([t,h,r],i)=>{const d=document.createElement('section');d.className='q';
+d.innerHTML=`<p><b>${en[n][i+1]}</b></p><button aria-expanded="false">Indice</button><button aria-expanded="false">Solution</button><div class="hint">${h}</div><div class="sol">${r}</div>`;
+d.querySelectorAll(':scope>button').forEach((b,j)=>b.onclick=()=>{const on=d.querySelector(j?'.sol':'.hint').classList.toggle('on');b.setAttribute('aria-expanded',on);if(j){seen.add(i);score()}});$('qs').append(d)});
+draw();score()}
+$('v').oninput=draw;$('t1').onclick=()=>show(1);$('t2').onclick=()=>show(2);$('t3').onclick=()=>show(3);$('t4').onclick=()=>show(4);show(1);
+</script></body></html>

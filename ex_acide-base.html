@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Couples acide-base et équilibres aqueux — Étude interactive et exercices</title>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Style Figure tokens */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      --ink-rule: 1px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* 3. Shared Foundation tokens */
+      --positive: #136b52;
+      --warning: #9a5b00;
+      --focus: #1f5fa8;
+
+      --positive-bg: color-mix(in srgb, var(--positive) 9%, var(--background));
+      --error-bg: color-mix(in srgb, var(--error) 8%, var(--background));
+      --warning-bg: color-mix(in srgb, var(--warning) 10%, var(--background));
+      --secondary-bg: color-mix(in srgb, var(--secondary) 9%, var(--background));
+      --tertiary-bg: color-mix(in srgb, var(--tertiary) 9%, var(--background));
+
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Reading column & breakout geometry */
+    .prose {
+      max-width: 65ch;
+    }
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-md);
+      max-width: 22ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md);
+      max-width: 34ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+
+    /* Color-keyed prose highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+
+    /* Chemical & math formatting */
+    .chem {
+      font-family: var(--font-body);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .mono-num, .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .mono-inline {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      font-variant-numeric: tabular-nums;
+    }
+    .formula-block {
+      border-left: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+      font-family: var(--font-label);
+      font-size: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+      font-variant-numeric: tabular-nums;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 var(--space-xs);
+      line-height: 1.15;
+      font-size: 0.88em;
+    }
+    .frac > span:first-child {
+      border-bottom: var(--ink-rule);
+      padding: 0 var(--space-xs) 2px;
+    }
+    .frac > span:last-child {
+      padding: 2px var(--space-xs) 0;
+    }
+
+    /* Header & navigation progress strip */
+    .article-header {
+      border-bottom: var(--ink-rule);
+      padding-bottom: var(--space-lg);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .toc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-radius: var(--rounded-full);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-link:hover {
+      background: var(--surface-container-high);
+    }
+
+    .progress-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .progress-readout strong {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Section framing */
+    .chapter {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter-head {
+      max-width: 68ch;
+    }
+    .chapter-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Figure & Chart furniture */
+    .figure-block {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-wrap {
+      width: 100%;
+      min-height: 240px;
+      position: relative;
+    }
+    .chart-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* SVG styles matching Figure */
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-story-end { fill: var(--data-1); }
+    .series-compare-end { fill: var(--data-2); }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .axis-tick {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+    .svg-anno {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+    .svg-leader {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+      fill: none;
+    }
+
+    /* Stat blocks (Treatment 4) */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .stat-val {
+      font-family: var(--font-label);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin: var(--space-xs) 0 0;
+    }
+    .stat-delta--blue { color: var(--secondary); }
+    .stat-delta--pos { color: var(--positive); }
+    .stat-delta--muted { color: var(--on-surface-variant); }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .stat-bar--blue > span { background: var(--data-2); }
+
+    /* Control panels (surface-container-low reserved for tool controls) */
+    .control-panel {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .dual-input {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-lg);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn--secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn--small {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      font-weight: 500;
+    }
+    .btn--active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Tables (no vertical lines, no zebra, ink header rule, mono headers & right-aligned numbers) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-sm) 0;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--ink-rule);
+    }
+    td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    td.mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .cell-field {
+      display: grid;
+      justify-items: end;
+      gap: var(--space-xs);
+    }
+    .cell-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .table-input {
+      max-width: 140px;
+      text-align: right;
+    }
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    tr.row-highlight-1 {
+      background: var(--tertiary-bg);
+    }
+    tr.row-highlight-2 {
+      background: var(--secondary-bg);
+    }
+
+    /* Interactive exercise blocks */
+    .exercise-split {
+      container-type: inline-size;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .q-id {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-tag--ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .status-tag--err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background: var(--surface-container-low);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      display: none;
+    }
+    .feedback-box.visible { display: block; }
+    .feedback-box--ok {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .feedback-box--err {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .solution-drawer {
+      border-left: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-xs);
+      background: var(--background);
+      display: none;
+    }
+    .solution-drawer.open {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive ranking list (Ex 3) */
+    .rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .rank-item {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      background: var(--background);
+    }
+    .rank-pos {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .rank-controls {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive pKa couple dots */
+    .couple-pill-btn {
+      cursor: pointer;
+    }
+    .couple-pill-btn:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .footer-source {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive container & viewport rules */
+    @container (min-width: 720px) {
+      .two-col-eq {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-xl);
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .dual-input {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .rank-item {
+        grid-template-columns: 28px minmax(0, 1fr);
+      }
+      .rank-controls {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<style>
+.btn-retour{justify-self:start;font-family:var(--font-label);font-size:.85rem;color:var(--on-surface);text-decoration:none;border:var(--ink-rule);border-radius:var(--rounded);padding:.5rem .9rem}
+#btn-haut{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:1000;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--on-surface);color:var(--background);font-size:1.5rem;cursor:pointer}
+.signature{text-align:center;padding-bottom:3rem}
+@media print{.btn-retour,#btn-haut{display:none}}
+</style>
+</head>
+<body>
+  <main class="page-grid">
+    <a class="btn-retour" href="page_exercices.html">← Retour à la page exercices</a>
+
+    <!-- EN-TÊTE -->
+    <header class="article-header">
+      <p class="kicker">Chimie des solutions aqueuses · 25 °C · pK<sub>e</sub> = 14</p>
+      <h1>Classification des acides, des bases et équilibres en solution</h1>
+      <p class="deck">
+        Comprendre comment le pH, le taux d’avancement final <em>τ<sub>f</sub></em> et le pK<sub>a</sub> classent les couples acide-base, puis résoudre pas à pas les trois exercices de référence.
+      </p>
+
+      <div class="meta-strip">
+        <nav class="toc-row" aria-label="Navigation des chapitres">
+          <a class="chip-link" href="#chapitre-1">I. Échelle des pK<sub>a</sub></a>
+          <a class="chip-link" href="#chapitre-2">II. Simulateur τ<sub>f</sub> &amp; K<sub>a</sub></a>
+          <a class="chip-link" href="#exercice-1">III. Exercice 1</a>
+          <a class="chip-link" href="#exercice-2">IV. Exercice 2</a>
+          <a class="chip-link" href="#exercice-3">V. Exercice 3</a>
+        </nav>
+
+        <div class="progress-cluster">
+          <span class="progress-readout">Validation : <strong id="mastery-count">0 / 6</strong> étapes vérifiées</span>
+          <button type="button" class="btn btn--secondary btn--small" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            Réinitialiser
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAPITRE I : ÉCHELLE DES PKA & RÈGLE DU GAMMA -->
+    <section class="chapter" id="chapitre-1">
+      <div class="chapter-head">
+        <p class="chapter-num">Chapitre I · Prédiction thermodynamique</p>
+        <h2>Plus le pK<sub>a</sub> est petit, plus l’acide est fort — et plus sa base conjuguée est faible</h2>
+        <div class="prose">
+          <p>
+            Au sens de Brønsted, un monoacide <span class="chem">AH</span> cède un unique proton <span class="chem">H<sup>+</sup></span> pour former sa base conjuguée <span class="chem">A<sup>−</sup></span>. En solution aqueuse à 25 °C, sa dissociation dans l’eau est mesurée par sa constante d’acidité <span class="mono-inline">K<sub>a</sub></span> et son logarithme <span class="mono-inline">pK<sub>a</sub> = −log K<sub>a</sub></span>.
+          </p>
+          <p>
+            Lorsque l’on met en présence l’acide <span class="chem">A<sub>1</sub>H</span> d’un premier couple et la base <span class="chem">A<sub>2</sub><sup>−</sup></span> d’un second couple, la constante d’équilibre vaut <span class="mono-inline">K = K<sub>a1</sub> / K<sub>a2</sub> = 10<sup>pK<sub>a2</sub> − pK<sub>a1</sub></sup></span>. Sur l’échelle ci-dessous, comparez notamment l’<span class="hl-1">acide méthanoïque HCO<sub>2</sub>H</span> et l’<span class="hl-2">acide hypochloreux HClO</span> des exercices 1 et 2.
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-block">
+        <h3 class="chart-title">Échelle graduée des couples acide-base et règle du γ (25 °C)</h3>
+        <p class="chart-sub">Axe des pK<sub>a</sub> de −4 à +16 · Cliquez sur deux couples ou utilisez les sélecteurs pour tester la réaction A<sub>1</sub>H + A<sub>2</sub><sup>−</sup> ⇌ A<sub>1</sub><sup>−</sup> + A<sub>2</sub>H</p>
+
+        <div class="control-panel">
+          <div class="controls-grid">
+            <div class="field">
+              <label for="select-acid-1">Acide réactif A<sub>1</sub>H (donneur de H<sup>+</sup>)</label>
+              <select id="select-acid-1" onchange="updateGammaLab()"></select>
+            </div>
+            <div class="field">
+              <label for="select-base-2">Base réactive A<sub>2</sub><sup>−</sup> (accepteur de H<sup>+</sup>)</label>
+              <select id="select-base-2" onchange="updateGammaLab()"></select>
+            </div>
+            <div class="field">
+              <label>Clic sur l’échelle sélectionne</label>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small btn--active" id="role-acid-btn" onclick="setSvgClickRole('acid')">Acide A<sub>1</sub>H</button>
+                <button type="button" class="btn btn--small btn--secondary" id="role-base-btn" onclick="setSvgClickRole('base')">Base A<sub>2</sub><sup>−</sup></button>
+                <button type="button" class="btn btn--secondary btn--small" onclick="loadGammaPreset('hclo_hco2')">Ex. 2 : HClO + HCO<sub>2</sub><sup>−</sup></button>
+                <button type="button" class="btn btn--secondary btn--small" onclick="loadGammaPreset('total_seuil')">Ex. 3 : ΔpK<sub>a</sub> ≥ 4</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap" style="min-height: 310px;">
+          <svg id="pka-scale-svg" viewBox="0 0 920 310" role="img" aria-label="Échelle interactive des pKa des couples acide-base"></svg>
+        </div>
+
+        <div class="formula-block" id="gamma-equation-display">
+          HClO + HCO<sub>2</sub><sup>−</sup> ⇌ ClO<sup>−</sup> + HCO<sub>2</sub>H
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <p class="stat-label">Écart ΔpK<sub>a</sub> = pK<sub>a2</sub> − pK<sub>a1</sub></p>
+            <p class="stat-val" id="gamma-dpka">−3,76</p>
+            <p class="stat-delta stat-delta--muted" id="gamma-order-note">pK<sub>a1</sub> &gt; pK<sub>a2</sub> : sens inverse favorisé</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Constante d’équilibre K</p>
+            <p class="stat-val" id="gamma-k">1,74 × 10<sup>−4</sup></p>
+            <p class="stat-delta" id="gamma-k-note">K = 10<sup>pK<sub>a2</sub> − pK<sub>a1</sub></sup></p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Bilan thermodynamique</p>
+            <p class="stat-val" id="gamma-verdict">Quasi nulle (direct)</p>
+            <p class="stat-delta stat-delta--blue" id="gamma-verdict-sub">La réaction inverse prédomine fortement</p>
+          </div>
+        </div>
+        <p class="source">Source : Couples extraits des exercices 1, 2 et 3 à 25 °C (avec [H<sub>2</sub>O] = 55,5 mol·L<sup>−1</sup> pour les couples de l’eau).</p>
+      </div>
+    </section>
+
+    <!-- CHAPITRE II : SIMULATEUR DE DISSOCIATION -->
+    <section class="chapter" id="chapitre-2">
+      <div class="chapter-head">
+        <p class="chapter-num">Chapitre II · Loi de dilution et taux d’avancement</p>
+        <h2>À même concentration, l’acide méthanoïque se dissocie 80 fois plus que l’acide hypochloreux</h2>
+        <div class="prose">
+          <p>
+            Pour un monoacide faible <span class="chem">AH</span> de concentration initiale <span class="mono-inline">C</span>, l’avancement volumique final vaut <span class="mono-inline">y<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> = 10<sup>−pH</sup></span> et le taux d’avancement final s’écrit <span class="mono-inline">τ<sub>f</sub> = y<sub>f</sub> / C</span>. On en déduit la relation fondamentale démontrée à l’exercice 2 : <span class="mono-inline">K<sub>a</sub> = C · τ<sub>f</sub><sup>2</sup> / (1 − τ<sub>f</sub>)</span>.
+          </p>
+          <p>
+            À <span class="mono-inline">C = 0,01 mol·L<sup>−1</sup></span>, l’<span class="hl-1">acide méthanoïque (pK<sub>a</sub> ≈ 3,63 à 3,74)</span> atteint un taux de dissociation d’environ <span class="mono-inline">12,6 % à 14,1 %</span>, alors que l’<span class="hl-2">acide hypochloreux (pK<sub>a</sub> ≈ 7,50)</span> ne se dissocie qu’à <span class="mono-inline">0,18 %</span>. Déplacez les curseurs ci-dessous pour observer l’effet de <span class="mono-inline">C</span> et du <span class="mono-inline">pK<sub>a</sub></span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-block">
+        <h3 class="chart-title">Taux d’avancement final τ<sub>f</sub> en fonction du pK<sub>a</sub> et de la concentration C</h3>
+        <p class="chart-sub">Courbe orange : concentration active C · Courbes grises : concentrations de référence (10<sup>−1</sup>, 10<sup>−2</sup> et 10<sup>−3</sup> mol·L<sup>−1</sup>)</p>
+
+        <div class="control-panel">
+          <div class="controls-grid">
+            <div class="field">
+              <label for="sim-c-slider">Concentration molaire C (mol·L<sup>−1</sup>)</label>
+              <div class="dual-input">
+                <input type="range" id="sim-c-slider" min="-4" max="0" step="0.05" value="-2" oninput="syncConcFromSlider(this.value)">
+                <input type="number" id="sim-c-input" min="0.0001" max="1" step="0.001" value="0.01" oninput="syncConcFromInput(this.value)">
+              </div>
+            </div>
+            <div class="field">
+              <label for="sim-pka-slider">pK<sub>a</sub> du monoacide testé</label>
+              <div class="dual-input">
+                <input type="range" id="sim-pka-slider" min="-3" max="12" step="0.05" value="3.74" oninput="syncPkaFromSlider(this.value)">
+                <input type="number" id="sim-pka-input" min="-3" max="12" step="0.05" value="3.74" oninput="syncPkaFromInput(this.value)">
+              </div>
+            </div>
+            <div class="field">
+              <label>Acides de référence</label>
+              <div class="btn-row">
+                <button type="button" class="btn btn--secondary btn--small" onclick="loadSimPreset(0.01, 3.63)">HCO<sub>2</sub>H (Ex. 1)</button>
+                <button type="button" class="btn btn--secondary btn--small" onclick="loadSimPreset(0.01, 7.50)">HClO (Ex. 1-2)</button>
+                <button type="button" class="btn btn--secondary btn--small" onclick="loadSimPreset(0.01, -3)">HNO<sub>3</sub> (Ex. 3)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap" style="min-height: 290px;">
+          <svg id="tau-curve-svg" viewBox="0 0 920 290" role="img" aria-label="Courbe du taux d'avancement final en fonction du pKa"></svg>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <p class="stat-label">pH calculé de la solution</p>
+            <p class="stat-val" id="sim-ph">2,90</p>
+            <p class="stat-delta" id="sim-h3o">[H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> = 1,26 × 10<sup>−3</sup> mol·L<sup>−1</sup></p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Taux d’avancement final τ<sub>f</sub></p>
+            <p class="stat-val" id="sim-tau">12,6 %</p>
+            <div class="stat-bar"><span id="sim-tau-bar" style="width: 12.6%;"></span></div>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Constante d’acidité K<sub>a</sub></p>
+            <p class="stat-val" id="sim-ka">1,82 × 10<sup>−4</sup></p>
+            <p class="stat-delta stat-delta--muted" id="sim-nature">Acide faible (réaction limitée)</p>
+          </div>
+        </div>
+        <p class="source">Modèle quadratique exact pour un monoacide AH en solution aqueuse : [H<sub>3</sub>O<sup>+</sup>]<sup>2</sup> + K<sub>a</sub>[H<sub>3</sub>O<sup>+</sup>] − K<sub>a</sub>·C = 0 (25 °C).</p>
+      </div>
+    </section>
+
+    <!-- CHAPITRE III : EXERCICE 1 -->
+    <section class="chapter" id="exercice-1">
+      <div class="chapter-head">
+        <p class="chapter-num">Chapitre III · Exercice n° 1</p>
+        <h2>Comparer l’acide méthanoïque (S<sub>1</sub>) et l’acide hypochloreux (S<sub>2</sub>) par le tableau d’évolution en quantité de matière</h2>
+        <div class="prose">
+          <p>
+            On considère deux solutions aqueuses acides <span class="mono-inline">(S<sub>1</sub>)</span> et <span class="mono-inline">(S<sub>2</sub>)</span> de même concentration molaire <span class="mono-inline">C = 10<sup>−2</sup> mol·L<sup>−1</sup></span> et de même volume <span class="mono-inline">V = 100 mL = 0,100 L</span>. La solution <span class="mono-inline">(S<sub>1</sub>)</span> d’acide méthanoïque <span class="chem">HCO<sub>2</sub>H</span> a un <span class="mono-inline">pH<sub>1</sub> = 2,85</span> ; la solution <span class="mono-inline">(S<sub>2</sub>)</span> d’acide hypochloreux <span class="chem">HClO</span> a un <span class="mono-inline">pH<sub>2</sub> = 4,75</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Question 1a-1b -->
+      <div class="question-card">
+        <div class="q-header">
+          <span class="q-id">Questions 1.a &amp; 1.b · Tableau d’évolution temporelle et couples</span>
+          <span class="status-tag" id="badge-ex1-table">À compléter</span>
+        </div>
+        <p class="prose">
+          La réaction de l’acide méthanoïque avec l’eau s’écrit : <span class="chem">HCO<sub>2</sub>H + H<sub>2</sub>O ⇌ HCO<sub>2</sub><sup>−</sup> + H<sub>3</sub>O<sup>+</sup></span>. Les deux couples mis en jeu sont <span class="mono-inline">(HCO<sub>2</sub>H / HCO<sub>2</sub><sup>−</sup>)</span> et <span class="mono-inline">(H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O)</span>. Complétez les valeurs numériques (en mmol ou mol) dans le tableau d’évolution ci-dessous :
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>État du système</th>
+                <th class="num">Avancement x (mol)</th>
+                <th class="num">n(HCO<sub>2</sub>H) (mol)</th>
+                <th class="num">n(H<sub>2</sub>O)</th>
+                <th class="num">n(HCO<sub>2</sub><sup>−</sup>) (mol)</th>
+                <th class="num">n(H<sub>3</sub>O<sup>+</sup>) (mol)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Initial (t = 0)</td>
+                <td class="num">0</td>
+                <td class="num">
+                  <div class="cell-field">
+                    <label for="ex1-ni" class="cell-label">n<sub>i</sub> (mol)</label>
+                    <input type="text" id="ex1-ni" class="table-input" placeholder="ex: 1e-3">
+                  </div>
+                </td>
+                <td class="num">Excès</td>
+                <td class="num">0</td>
+                <td class="num">≈ 0</td>
+              </tr>
+              <tr>
+                <td>Intermédiaire</td>
+                <td class="num">x</td>
+                <td class="num">C·V − x</td>
+                <td class="num">Excès</td>
+                <td class="num">x</td>
+                <td class="num">x</td>
+              </tr>
+              <tr class="row-highlight-1">
+                <td>Final (équilibre)</td>
+                <td class="num">x<sub>f</sub></td>
+                <td class="num">C·V − x<sub>f</sub></td>
+                <td class="num">Excès</td>
+                <td class="num">x<sub>f</sub></td>
+                <td class="num">x<sub>f</sub> = 10<sup>−pH<sub>1</sub></sup>·V</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="ex1-xf">1.c — Avancement final x<sub>f</sub> (mol)</label>
+            <input type="text" id="ex1-xf" placeholder="ex: 1.41e-4">
+          </div>
+          <div class="field">
+            <label for="ex1-tau">1.c — Taux d’avancement final τ<sub>f</sub> (sans unité)</label>
+            <input type="text" id="ex1-tau" placeholder="ex: 0.141">
+          </div>
+          <div class="field">
+            <label for="ex1-ka1">1.e — Constante d’acidité K<sub>a1</sub></label>
+            <input type="text" id="ex1-ka1" placeholder="ex: 2.32e-4">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="checkEx1Part1()">Vérifier mes réponses (Ex. 1.1)</button>
+          <button type="button" class="btn btn--secondary" onclick="toggleDrawer('sol-ex1-1', this)">Afficher le corrigé détaillé</button>
+        </div>
+
+        <div class="feedback-box" id="fb-ex1-1"></div>
+
+        <div class="solution-drawer" id="sol-ex1-1">
+          <p><strong>1.a &amp; 1.b :</strong> Quantité initiale <span class="mono-inline">n<sub>i</sub> = C·V = 10<sup>−2</sup> × 0,100 = 1,00 × 10<sup>−3</sup> mol</span>. Couples : <span class="mono-inline">(HCO<sub>2</sub>H / HCO<sub>2</sub><sup>−</sup>)</span> et <span class="mono-inline">(H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O)</span>.</p>
+          <p><strong>1.c :</strong> <span class="mono-inline">[H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> = 10<sup>−2,85</sup> ≈ 1,413 × 10<sup>−3</sup> mol·L<sup>−1</sup></span>, donc <span class="mono-inline">x<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub>·V ≈ 1,41 × 10<sup>−4</sup> mol</span>. Avec <span class="mono-inline">x<sub>max</sub> = C·V = 10<sup>−3</sup> mol</span>, on obtient <span class="mono-inline">τ<sub>f</sub> = x<sub>f</sub> / x<sub>max</sub> ≈ 0,141 (14,1 %)</span>.</p>
+          <p><strong>1.d :</strong> Comme <span class="mono-inline">τ<sub>f</sub> &lt; 1</span>, la dissociation est <strong>limitée</strong> : l’acide méthanoïque est un acide faible.</p>
+          <p><strong>1.e :</strong> À l’équilibre, <span class="mono-inline">[HCO<sub>2</sub><sup>−</sup>]<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> = x<sub>f</sub> / V</span> et <span class="mono-inline">[HCO<sub>2</sub>H]<sub>f</sub> = (C·V − x<sub>f</sub>) / V</span>. D’où :</p>
+          <div class="formula-block">
+            K<sub>a1</sub> = <span class="frac"><span>[HCO<sub>2</sub><sup>−</sup>]<sub>f</sub> · [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub></span><span>[HCO<sub>2</sub>H]<sub>f</sub></span></span> = <span class="frac"><span>x<sub>f</sub><sup>2</sup></span><span>V · (C·V − x<sub>f</sub>)</span></span> = <span class="frac"><span>(1,413 × 10<sup>−4</sup>)<sup>2</sup></span><span>0,100 × (10<sup>−3</sup> − 1,413 × 10<sup>−4</sup>)</span></span> ≈ 2,32 × 10<sup>−4</sup> &nbsp;(pK<sub>a1</sub> ≈ 3,63)
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 2 & 3 -->
+      <div class="question-card">
+        <div class="q-header">
+          <span class="q-id">Questions 2 &amp; 3 · Cas de HClO (S<sub>2</sub>) et comparaison</span>
+          <span class="status-tag" id="badge-ex1-2">À vérifier</span>
+        </div>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="ex1-ka2">2.c — Constante d’acidité K<sub>a2</sub> de HClO (pH<sub>2</sub> = 4,75)</label>
+            <input type="text" id="ex1-ka2" placeholder="ex: 3.17e-8">
+          </div>
+          <div class="field">
+            <label for="ex1-stronger">3 — Quel acide est le plus fort ?</label>
+            <select id="ex1-stronger">
+              <option value="">Choisir une réponse…</option>
+              <option value="hco2h">HCO₂H (acide méthanoïque)</option>
+              <option value="hclo">HClO (acide hypochloreux)</option>
+              <option value="equal">Force identique</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="checkEx1Part2()">Vérifier mes réponses (Ex. 1.2–3)</button>
+          <button type="button" class="btn btn--secondary" onclick="toggleDrawer('sol-ex1-2', this)">Afficher le corrigé détaillé</button>
+        </div>
+
+        <div class="feedback-box" id="fb-ex1-2"></div>
+
+        <div class="solution-drawer" id="sol-ex1-2">
+          <p><strong>2.a :</strong> Si <span class="chem">HClO</span> était un acide fort, la réaction serait totale et on aurait <span class="mono-inline">pH = −log C = 2,00</span>. Or <span class="mono-inline">pH<sub>2</sub> = 4,75 &gt; 2,00</span> (<span class="mono-inline">τ<sub>f2</sub> = 10<sup>−4,75</sup> / 10<sup>−2</sup> ≈ 1,78 × 10<sup>−3</sup> &lt; 1</span>), donc <span class="chem">HClO</span> est un <strong>acide faible</strong>.</p>
+          <p><strong>2.b :</strong> <span class="chem">HClO + H<sub>2</sub>O ⇌ ClO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup></span>.</p>
+          <p><strong>2.c :</strong> <span class="mono-inline">K<sub>a2</sub> = (10<sup>−4,75</sup>)<sup>2</sup> / (10<sup>−2</sup> − 10<sup>−4,75</sup>) ≈ 3,17 × 10<sup>−8</sup></span> (<span class="mono-inline">pK<sub>a2</sub> ≈ 7,50</span>).</p>
+          <p><strong>3 :</strong> À concentration égale <span class="mono-inline">C</span>, <span class="mono-inline">pH<sub>1</sub> &lt; pH<sub>2</sub></span>, <span class="mono-inline">τ<sub>f1</sub> &gt; τ<sub>f2</sub></span> et <span class="mono-inline">K<sub>a1</sub> &gt; K<sub>a2</sub></span> : l’<strong>acide méthanoïque <span class="chem">HCO<sub>2</sub>H</span></strong> est donc plus fort que l’acide hypochloreux <span class="chem">HClO</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE IV : EXERCICE 2 -->
+    <section class="chapter" id="exercice-2">
+      <div class="chapter-head">
+        <p class="chapter-num">Chapitre IV · Exercice n° 2</p>
+        <h2>Du taux d’avancement volumique au déplacement d’équilibre d’un mélange</h2>
+        <div class="prose">
+          <p>
+            Cet exercice généralise le lien entre <span class="mono-inline">K<sub>a</sub></span> et <span class="mono-inline">τ<sub>f</sub></span> à l’aide d’un tableau d’évolution <em>volumique</em> (<span class="mono-inline">y</span> en <span class="mono-inline">mol·L<sup>−1</sup></span>), puis étudie la réaction directe <span class="chem">HClO + HCO<sub>2</sub><sup>−</sup> ⇌ ClO<sup>−</sup> + HCO<sub>2</sub>H</span> et la composition à l’équilibre d’un mélange donné.
+          </p>
+        </div>
+      </div>
+
+      <!-- 1° Définition et couples à compléter -->
+      <div class="question-card">
+        <div class="q-header">
+          <span class="q-id">Question 1° · Monoacide et couples acide-base à compléter</span>
+          <span class="status-tag" id="badge-ex2-couples">À compléter</span>
+        </div>
+        <p class="prose">
+          Un <strong>monoacide</strong> est une espèce chimique capable de céder un seul proton <span class="chem">H<sup>+</sup></span> par molécule (ou entité) au sens de Brønsted. Complétez l’espèce manquante dans chacun des quatre couples <span class="mono-inline">(Acide / Base)</span> :
+        </p>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="c-nh4">( ___ / NH<sub>3</sub> ) — Acide conjugué de NH<sub>3</sub></label>
+            <input type="text" id="c-nh4" placeholder="ex: NH4+">
+          </div>
+          <div class="field">
+            <label for="c-ch3coo">( CH<sub>3</sub>CO<sub>2</sub>H / ___ ) — Base conjuguée</label>
+            <input type="text" id="c-ch3coo" placeholder="ex: CH3CO2-">
+          </div>
+          <div class="field">
+            <label for="c-oh">( H<sub>2</sub>O / ___ ) — Base conjuguée de l’eau</label>
+            <input type="text" id="c-oh" placeholder="ex: OH-">
+          </div>
+          <div class="field">
+            <label for="c-nh2">( NH<sub>3</sub> / ___ ) — Attention, NH<sub>3</sub> est ici l’acide !</label>
+            <input type="text" id="c-nh2" placeholder="ex: NH2-">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="checkEx2Couples()">Vérifier les couples</button>
+          <button type="button" class="btn btn--secondary" onclick="toggleDrawer('sol-ex2-12', this)">Voir l’analyse complète (1° et 2°)</button>
+        </div>
+
+        <div class="feedback-box" id="fb-ex2-couples"></div>
+
+        <div class="solution-drawer" id="sol-ex2-12">
+          <p><strong>1°.b Couples :</strong> <span class="mono-inline">(NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub>)</span> ; <span class="mono-inline">(CH<sub>3</sub>CO<sub>2</sub>H / CH<sub>3</sub>CO<sub>2</sub><sup>−</sup>)</span> ; <span class="mono-inline">(H<sub>2</sub>O / OH<sup>−</sup>)</span> ; <span class="mono-inline">(NH<sub>3</sub> / NH<sub>2</sub><sup>−</sup>)</span>. L’ammoniac <span class="chem">NH<sub>3</sub></span> est un ampholyte : il peut capter un proton (<span class="chem">NH<sub>4</sub><sup>+</sup></span>) ou en céder un (<span class="chem">NH<sub>2</sub><sup>−</sup></span>).</p>
+          <p><strong>2°.a Tableau d’évolution volumique (y en mol·L<sup>−1</sup>) :</strong> pour <span class="chem">AH + H<sub>2</sub>O ⇌ A<sup>−</sup> + H<sub>3</sub>O<sup>+</sup></span>, à l’état final <span class="mono-inline">[AH]<sub>f</sub> = C − y<sub>f</sub></span> et <span class="mono-inline">[A<sup>−</sup>]<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> = y<sub>f</sub> = C·τ<sub>f</sub></span>.</p>
+          <div class="formula-block">
+            2°.c-1 : K<sub>a</sub> = <span class="frac"><span>[A<sup>−</sup>]<sub>f</sub> · [H<sub>3</sub>O<sup>+</sup>]<sub>f</sub></span><span>[AH]<sub>f</sub></span></span> = <span class="frac"><span>(C·τ<sub>f</sub>)<sup>2</sup></span><span>C − C·τ<sub>f</sub></span></span> = <span class="frac"><span>C · τ<sub>f</sub><sup>2</sup></span><span>1 − τ<sub>f</sub></span></span>
+          </div>
+          <p><strong>2°.b à 2°.e :</strong> Pour <span class="chem">HClO</span> (<span class="mono-inline">pH<sub>1</sub> = 4,75</span>) : <span class="mono-inline">τ<sub>f1</sub> ≈ 1,78 × 10<sup>−3</sup></span>, <span class="mono-inline">K<sub>a1</sub> ≈ 3,17 × 10<sup>−8</sup></span> (<span class="mono-inline">pK<sub>a1</sub> ≈ 7,50</span>). Pour <span class="chem">HCO<sub>2</sub>H</span> (<span class="mono-inline">pH<sub>2</sub> = 2,9</span>) : <span class="mono-inline">τ<sub>f2</sub> ≈ 0,126</span>, <span class="mono-inline">K<sub>a2</sub> ≈ 1,81 × 10<sup>−4</sup></span> (<span class="mono-inline">pK<sub>a2</sub> ≈ 3,74</span>). Comme <span class="mono-inline">f(τ<sub>f</sub>) = C·τ<sub>f</sub><sup>2</sup>/(1 − τ<sub>f</sub>)</span> croît avec <span class="mono-inline">τ<sub>f</sub></span>, plus l’acide est fort, plus <span class="mono-inline">K<sub>a</sub></span> est grand et plus <span class="mono-inline">pK<sub>a</sub></span> est petit. Donc <span class="chem">HCO<sub>2</sub>H</span> est un acide plus fort que <span class="chem">HClO</span>, et inversement <span class="chem">ClO<sup>−</sup></span> est une base plus forte que <span class="chem">HCO<sub>2</sub><sup>−</sup></span>.</p>
+        </div>
+      </div>
+
+      <!-- 3° et 4° Simulateur d'équilibre du mélange -->
+      <div class="question-card">
+        <div class="q-header">
+          <span class="q-id">Questions 3° &amp; 4° · État d’équilibre du mélange HClO + HCO<sub>2</sub><sup>−</sup> ⇌ ClO<sup>−</sup> + HCO<sub>2</sub>H</span>
+          <span class="status-tag" id="badge-ex2-eq">Exploration interactive</span>
+        </div>
+        <div class="prose">
+          <p>
+            À partir de <span class="mono-inline">K = K<sub>a1</sub> / K<sub>a2</sub> ≈ 1,75 × 10<sup>−4</sup></span>, on réalise le mélange initial : <span class="mono-inline">[HClO]<sub>0</sub> = [HCO<sub>2</sub><sup>−</sup>]<sub>0</sub> = 10<sup>−3</sup> mol·L<sup>−1</sup></span> et <span class="mono-inline">[ClO<sup>−</sup>]<sub>0</sub> = [HCO<sub>2</sub>H]<sub>0</sub> = 10<sup>−2</sup> mol·L<sup>−1</sup></span>. Le quotient de réaction initial vaut <span class="mono-inline">Q<sub>r,i</sub> = (10<sup>−2</sup> × 10<sup>−2</sup>) / (10<sup>−3</sup> × 10<sup>−3</sup>) = 100 ≫ K</span> : le système évolue donc spontanément dans le <strong>sens inverse</strong> (avancement <span class="mono-inline">y<sub>inv</sub> &gt; 0</span>).
+          </p>
+        </div>
+
+        <div class="control-panel">
+          <div class="controls-grid">
+            <div class="field">
+              <label for="mix-y-slider">Avancement volumique inverse y (mmol·L<sup>−1</sup>)</label>
+              <div class="dual-input">
+                <input type="range" id="mix-y-slider" min="0" max="10" step="0.01" value="0" oninput="syncMixFromSlider(this.value)">
+                <input type="number" id="mix-y-input" min="0" max="10" step="0.01" value="0" oninput="syncMixFromInput(this.value)">
+              </div>
+            </div>
+            <div class="field">
+              <label>Positions remarquables</label>
+              <div class="btn-row">
+                <button type="button" class="btn btn--secondary btn--small" onclick="setMixY(0)">État initial (y = 0)</button>
+                <button type="button" class="btn btn--small" onclick="setMixY(9.856)">Atteindre l’équilibre (y<sub>eq</sub>)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap" style="min-height: 270px;">
+          <svg id="mix-eq-svg" viewBox="0 0 920 270" role="img" aria-label="Évolution des concentrations du mélange vers l'équilibre"></svg>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <p class="stat-label">[HClO] = [HCO<sub>2</sub><sup>−</sup>]</p>
+            <p class="stat-val" id="mix-react">1,00 × 10<sup>−3</sup> mol·L<sup>−1</sup></p>
+            <p class="stat-delta stat-delta--blue">Espèces régénérées par le sens inverse</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">[ClO<sup>−</sup>] = [HCO<sub>2</sub>H]</p>
+            <p class="stat-val" id="mix-prod">1,00 × 10<sup>−2</sup> mol·L<sup>−1</sup></p>
+            <p class="stat-delta">Espèces consommées par le sens inverse</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Quotient Q<sub>r</sub> vs K = 1,75 × 10<sup>−4</sup></p>
+            <p class="stat-val" id="mix-qr">100,0</p>
+            <p class="stat-delta stat-delta--muted" id="mix-qr-status">Q<sub>r</sub> &gt; K : évolution vers la gauche</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary" onclick="toggleDrawer('sol-ex2-34', this)">Afficher la résolution algébrique (Questions 3° et 4°)</button>
+        </div>
+
+        <div class="solution-drawer" id="sol-ex2-34">
+          <p><strong>3° Expression et valeur de K :</strong></p>
+          <div class="formula-block">
+            K = <span class="frac"><span>[ClO<sup>−</sup>]<sub>eq</sub> · [HCO<sub>2</sub>H]<sub>eq</sub></span><span>[HClO]<sub>eq</sub> · [HCO<sub>2</sub><sup>−</sup>]<sub>eq</sub></span></span> = <span class="frac"><span>K<sub>a1</sub></span><span>K<sub>a2</sub></span></span> ≈ <span class="frac"><span>3,17 × 10<sup>−8</sup></span><span>1,81 × 10<sup>−4</sup></span></span> ≈ 1,75 × 10<sup>−4</sup>
+          </div>
+          <p>Comme <span class="mono-inline">K ≪ 1</span>, l’acide <span class="chem">HCO<sub>2</sub>H</span> est plus fort que <span class="chem">HClO</span> et la base <span class="chem">ClO<sup>−</sup></span> est plus forte que <span class="chem">HCO<sub>2</sub><sup>−</sup></span>.</p>
+          <p><strong>4° Calcul exact à l’équilibre :</strong> en notant <span class="mono-inline">y</span> l’avancement volumique dans le sens inverse :</p>
+          <div class="formula-block">
+            <span class="frac"><span>(10<sup>−2</sup> − y)<sup>2</sup></span><span>(10<sup>−3</sup> + y)<sup>2</sup></span></span> = 1,75 × 10<sup>−4</sup> &nbsp;⟹&nbsp; <span class="frac"><span>10<sup>−2</sup> − y</span><span>10<sup>−3</sup> + y</span></span> = √(1,75 × 10<sup>−4</sup>) ≈ 0,01323 &nbsp;⟹&nbsp; y<sub>eq</sub> ≈ 9,856 × 10<sup>−3</sup> mol·L<sup>−1</sup>
+          </div>
+          <p>
+            Composition à l’équilibre : <span class="mono-inline">[HClO]<sub>eq</sub> = [HCO<sub>2</sub><sup>−</sup>]<sub>eq</sub> = 1,09 × 10<sup>−2</sup> mol·L<sup>−1</sup></span> et <span class="mono-inline">[ClO<sup>−</sup>]<sub>eq</sub> = [HCO<sub>2</sub>H]<sub>eq</sub> = 1,44 × 10<sup>−4</sup> mol·L<sup>−1</sup></span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPITRE V : EXERCICE 3 -->
+    <section class="chapter" id="exercice-3">
+      <div class="chapter-head">
+        <p class="chapter-num">Chapitre V · Exercice n° 3</p>
+        <h2>Couples de l’eau, classement de cinq acides et critère de réaction totale</h2>
+        <div class="prose">
+          <p>
+            On donne la concentration de l’eau pure <span class="mono-inline">[H<sub>2</sub>O] = 55,5 mol·L<sup>−1</sup></span> et <span class="mono-inline">K<sub>e</sub> = 10<sup>−14</sup></span> à 25 °C. Le tableau ci-dessous rassemble les <span class="mono-inline">pK<sub>a</sub></span> de cinq couples acide-base.
+          </p>
+        </div>
+      </div>
+
+      <!-- 1° Couples de l'eau -->
+      <div class="question-card">
+        <div class="q-header">
+          <span class="q-id">Question 1° · Constantes des couples H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O et H<sub>2</sub>O/OH<sup>−</sup></span>
+          <span class="status-tag status-tag--ok">Démonstration guidée</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Couple acide-base</th>
+                <th>Expression de K<sub>a</sub> avec [H<sub>2</sub>O]</th>
+                <th class="num">Valeur de K<sub>a</sub></th>
+                <th class="num">pK<sub>a</sub> correspondant</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O</td>
+                <td class="mono-cell">K<sub>a1</sub> = [H<sub>2</sub>O]·[H<sub>3</sub>O<sup>+</sup>] / [H<sub>3</sub>O<sup>+</sup>] = [H<sub>2</sub>O]</td>
+                <td class="num">55,5</td>
+                <td class="num">−1,74</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">H<sub>2</sub>O / OH<sup>−</sup></td>
+                <td class="mono-cell">K<sub>a2</sub> = [OH<sup>−</sup>]·[H<sub>3</sub>O<sup>+</sup>] / [H<sub>2</sub>O] = K<sub>e</sub> / [H<sub>2</sub>O]</td>
+                <td class="num">1,80 × 10<sup>−16</sup></td>
+                <td class="num">15,74</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="chart-sub">Note méthodologique : dans le modèle où l’activité du solvant eau vaut 1, ces valeurs deviennent pK<sub>a</sub>(H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O) = 0 et pK<sub>a</sub>(H<sub>2</sub>O/OH<sup>−</sup>) = 14.</p>
+      </div>
+
+      <!-- 2° Classement interactif -->
+      <div class="question-card">
+        <div class="q-header">
+          <span class="q-id">Question 2° · Classement par force croissante et comportement dans l’eau</span>
+          <span class="status-tag" id="badge-ex3-rank">À ordonner</span>
+        </div>
+
+        <div class="two-col-eq">
+          <div>
+            <p class="prose">
+              <strong>2.a — Ordonnez les cinq acides par force croissante</strong> (du plus faible en haut au plus fort en bas) à l’aide des boutons monter/descendre :
+            </p>
+            <ul class="rank-list" id="acid-rank-list"></ul>
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn" onclick="checkEx3Ranking()">Vérifier mon classement</button>
+              <button type="button" class="btn btn--secondary" onclick="toggleDrawer('sol-ex3-23', this)">Afficher le corrigé complet (2° et 3°)</button>
+            </div>
+            <div class="feedback-box" id="fb-ex3-rank" style="margin-top: var(--space-sm);"></div>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Couple AH / A<sup>−</sup></th>
+                  <th class="num">pK<sub>a</sub> (énoncé)</th>
+                  <th>Nature dans l’eau</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-cell">CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>−</sup></td>
+                  <td class="num">4,8</td>
+                  <td>Acide faible</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub></td>
+                  <td class="num">9,20</td>
+                  <td>Acide faible</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">C<sub>6</sub>H<sub>5</sub>OH / C<sub>6</sub>H<sub>5</sub>O<sup>−</sup> *</td>
+                  <td class="num">10</td>
+                  <td>Acide le plus faible</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">HBO<sub>2</sub> / BO<sub>2</sub><sup>−</sup></td>
+                  <td class="num">3,7</td>
+                  <td>Acide faible</td>
+                </tr>
+                <tr class="row-highlight-1">
+                  <td class="mono-cell">HNO<sub>3</sub> / NO<sub>3</sub><sup>−</sup></td>
+                  <td class="num">−3</td>
+                  <td>Acide fort (total)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="chart-sub">* Noté C<sub>6</sub>H<sub>5</sub>OH / C<sub>6</sub>H<sub>5</sub>CO<sup>−</sup> dans la fiche d’origine (ion phénolate C<sub>6</sub>H<sub>5</sub>O<sup>−</sup>).</p>
+          </div>
+        </div>
+
+        <div class="solution-drawer" id="sol-ex3-23">
+          <p><strong>2.a Classement par force croissante :</strong> plus le <span class="mono-inline">pK<sub>a</sub></span> diminue, plus l’acide est fort. On a donc :</p>
+          <div class="formula-block">
+            C<sub>6</sub>H<sub>5</sub>OH (pK<sub>a</sub> = 10) &lt; NH<sub>4</sub><sup>+</sup> (9,20) &lt; CH<sub>3</sub>COOH (4,8) &lt; HBO<sub>2</sub> (3,7) &lt; HNO<sub>3</sub> (−3)
+          </div>
+          <p><strong>2.b Justification acide fort / faibles :</strong> <span class="chem">HNO<sub>3</sub></span> possède un <span class="mono-inline">pK<sub>a</sub> = −3 &lt; pK<sub>a</sub>(H<sub>3</sub>O<sup>+</sup>/H<sub>2</sub>O) = −1,74</span> (et <span class="mono-inline">&lt; 0</span>) : c’est un <strong>acide fort</strong>, totalement dissocié dans l’eau. Les quatre autres acides ont un <span class="mono-inline">pK<sub>a</sub></span> compris dans le domaine de l’eau (<span class="mono-inline">0 &lt; pK<sub>a</sub> &lt; 14</span>) : ce sont des <strong>acides faibles</strong>.</p>
+          <p><strong>2.c Équations de dissociation :</strong><br>
+            Acide le plus fort (totale) : <span class="chem">HNO<sub>3</sub> + H<sub>2</sub>O ⟶ NO<sub>3</sub><sup>−</sup> + H<sub>3</sub>O<sup>+</sup></span>.<br>
+            Acide le plus faible (limitée) : <span class="chem">C<sub>6</sub>H<sub>5</sub>OH + H<sub>2</sub>O ⇌ C<sub>6</sub>H<sub>5</sub>O<sup>−</sup> + H<sub>3</sub>O<sup>+</sup></span>.
+          </p>
+          <p><strong>2.d Réactivité de NO<sub>3</sub><sup>−</sup> :</strong> <span class="chem">NO<sub>3</sub><sup>−</sup></span> étant la base conjuguée d’un acide fort, elle est <strong>indifférente</strong> (inerte) vis-à-vis de l’eau : sa réaction avec l’eau possède une constante <span class="mono-inline">K<sub>b</sub> = K<sub>e</sub> / K<sub>a</sub> = 10<sup>−14</sup> / 10<sup>3</sup> = 10<sup>−17</sup> ≪ 1</span> et ne se produit pratiquement pas.</p>
+          <p><strong>3.a &amp; 3.b Condition de réaction totale (I) :</strong> pour <span class="chem">A<sub>1</sub>H + A<sub>2</sub><sup>−</sup> ⇌ A<sub>1</sub><sup>−</sup> + A<sub>2</sub>H</span>, <span class="mono-inline">K = K<sub>a1</sub> / K<sub>a2</sub> = 10<sup>pK<sub>a2</sub> − pK<sub>a1</sub></sup></span>. La réaction directe est quasi totale si <span class="mono-inline">K ≥ 10<sup>4</sup></span>, soit <span class="mono-inline">10<sup>pK<sub>a2</sub> − pK<sub>a1</sub></sup> ≥ 10<sup>4</sup> ⟺ pK<sub>a2</sub> − pK<sub>a1</sub> ≥ 4</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-source">
+      simphysique.tn - chrif.md@gmail.com</sup>.
+    </footer>
+    
+  </main>
+  <button type="button" id="btn-haut" aria-label="Remonter en haut de la page">↑</button>
+  <script>document.getElementById("btn-haut").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script>
+
+  <api-shim></api-shim>
+  <script>
+    /* Données de référence issues de la fiche */
+    const COUPLES = [
+      { id: `hno3`, acid: `HNO₃`, base: `NO₃⁻`, acidHtml: `HNO<sub>3</sub>`, baseHtml: `NO<sub>3</sub><sup>−</sup>`, pka: -3.0, group: `context`, note: `Acide fort (Ex. 3)` },
+      { id: `h3o`, acid: `H₃O⁺`, base: `H₂O`, acidHtml: `H<sub>3</sub>O<sup>+</sup>`, baseHtml: `H<sub>2</sub>O`, pka: -1.74, group: `water`, note: `Couple de l'eau (55,5 M)` },
+      { id: `hbo2`, acid: `HBO₂`, base: `BO₂⁻`, acidHtml: `HBO<sub>2</sub>`, baseHtml: `BO<sub>2</sub><sup>−</sup>`, pka: 3.7, group: `context`, note: `Ex. 3` },
+      { id: `hco2h`, acid: `HCO₂H`, base: `HCO₂⁻`, acidHtml: `HCO<sub>2</sub>H`, baseHtml: `HCO<sub>2</sub><sup>−</sup>`, pka: 3.74, group: `story`, note: `Ex. 1 & 2` },
+      { id: `ch3cooh`, acid: `CH₃COOH`, base: `CH₃COO⁻`, acidHtml: `CH<sub>3</sub>COOH`, baseHtml: `CH<sub>3</sub>COO<sup>−</sup>`, pka: 4.8, group: `context`, note: `Ex. 2 & 3` },
+      { id: `hclo`, acid: `HClO`, base: `ClO⁻`, acidHtml: `HClO`, baseHtml: `ClO<sup>−</sup>`, pka: 7.50, group: `compare`, note: `Ex. 1 & 2` },
+      { id: `nh4`, acid: `NH₄⁺`, base: `NH₃`, acidHtml: `NH<sub>4</sub><sup>+</sup>`, baseHtml: `NH<sub>3</sub>`, pka: 9.20, group: `context`, note: `Ex. 2 & 3` },
+      { id: `c6h5oh`, acid: `C₆H₅OH`, base: `C₆H₅O⁻`, acidHtml: `C<sub>6</sub>H<sub>5</sub>OH`, baseHtml: `C<sub>6</sub>H<sub>5</sub>O<sup>−</sup>`, pka: 10.0, group: `context`, note: `Ex. 3` },
+      { id: `h2o`, acid: `H₂O`, base: `OH⁻`, acidHtml: `H<sub>2</sub>O`, baseHtml: `OH<sup>−</sup>`, pka: 15.74, group: `water`, note: `Couple de l'eau (55,5 M)` }
+    ];
+
+    const DEFAULT_RANK_ORDER = [`ch3cooh`, `hno3`, `c6h5oh`, `nh4`, `hbo2`];
+    const CORRECT_RANK_ORDER = [`c6h5oh`, `nh4`, `ch3cooh`, `hbo2`, `hno3`];
+
+    const EX3_ACID_LABELS = {
+      ch3cooh: { name: `CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>−</sup>`, pka: `4,8` },
+      nh4: { name: `NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub>`, pka: `9,20` },
+      c6h5oh: { name: `C<sub>6</sub>H<sub>5</sub>OH / C<sub>6</sub>H<sub>5</sub>O<sup>−</sup>`, pka: `10` },
+      hbo2: { name: `HBO<sub>2</sub> / BO<sub>2</sub><sup>−</sup>`, pka: `3,7` },
+      hno3: { name: `HNO<sub>3</sub> / NO<sub>3</sub><sup>−</sup>`, pka: `−3` }
+    };
+
+    /* État global persisté symétriquement via notebookAppApi */
+    let appState = {
+      gammaAcidId: `hclo`,
+      gammaBaseId: `hco2h`,
+      simC: 0.01,
+      simPka: 3.74,
+      mixY: 0,
+      rankOrder: [...DEFAULT_RANK_ORDER],
+      inputs: {
+        ex1Ni: ``,
+        ex1Xf: ``,
+        ex1Tau: ``,
+        ex1Ka1: ``,
+        ex1Ka2: ``,
+        ex1Stronger: ``,
+        cNh4: ``,
+        cCh3coo: ``,
+        cOh: ``,
+        cNh2: ``
+      },
+      verified: {
+        ex1p1: false,
+        ex1p2: false,
+        ex2couples: false,
+        ex3rank: false,
+        gammaTested: false,
+        mixEqVisited: false
+      }
+    };
+
+    function fmtFr(num, decimals) {
+      if (!Number.isFinite(num)) return `—`;
+      return num.toFixed(decimals).replace(`.`, `,`).replace(`-`, `−`);
+    }
+
+    function fmtSciHtml(val, sig) {
+      const d = sig || 2;
+      if (val === 0) return `0`;
+      const abs = Math.abs(val);
+      if (abs >= 0.01 && abs < 1000) {
+        return fmtFr(val, abs < 1 ? 3 : 2);
+      }
+      const exp = Math.floor(Math.log10(abs));
+      const mant = val / Math.pow(10, exp);
+      const expStr = String(exp).replace(`-`, `−`);
+      return `${fmtFr(mant, d)} × 10<sup>${expStr}</sup>`;
+    }
+
+    function parseSciInput(raw) {
+      if (!raw) return NaN;
+      let cleaned = String(raw).trim().toLowerCase()
+        .replace(/,/g, `.`)
+        .replace(/\s+/g, ``)
+        .replace(/×10\^?/g, `e`)
+        .replace(/x10\^?/g, `e`)
+        .replace(/\*10\^?/g, `e`)
+        .replace(/−/g, `-`);
+      const hasPct = cleaned.endsWith(`%`);
+      if (hasPct) cleaned = cleaned.slice(0, -1);
+      const num = Number(cleaned);
+      if (!Number.isFinite(num)) return NaN;
+      return hasPct ? num / 100 : num;
+    }
+
+    function normChemInput(raw) {
+      if (!raw) return ``;
+      return String(raw).trim()
+        .replace(/\s+/g, ``)
+        .replace(/−/g, `-`)
+        .replace(/₀/g, `0`).replace(/₁/g, `1`).replace(/₂/g, `2`).replace(/₃/g, `3`).replace(/₄/g, `4`)
+        .replace(/⁺/g, `+`).replace(/⁻/g, `-`)
+        .toUpperCase();
+    }
+
+    async function persistState() {
+      updateMasteryDisplay();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore si hors hôte */
+        }
+      }
+    }
+
+    function updateMasteryDisplay() {
+      const v = appState.verified;
+      const done = [v.ex1p1, v.ex1p2, v.ex2couples, v.ex3rank, v.gammaTested, v.mixEqVisited].filter(Boolean).length;
+      const el = document.getElementById(`mastery-count`);
+      if (el) el.textContent = `${done} / 6`;
+    }
+
+    /* ---------------- CHAPITRE I : ÉCHELLE DES PKA ---------------- */
+    function populateGammaSelects() {
+      const selAcid = document.getElementById(`select-acid-1`);
+      const selBase = document.getElementById(`select-base-2`);
+      if (!selAcid || !selBase) return;
+
+      selAcid.innerHTML = COUPLES.map(c =>
+        `<option value="${c.id}">${c.acid} / ${c.base} (pKₐ = ${fmtFr(c.pka, 2)})</option>`
+      ).join(``);
+
+      selBase.innerHTML = COUPLES.map(c =>
+        `<option value="${c.id}">${c.base} / ${c.acid} (pKₐ = ${fmtFr(c.pka, 2)})</option>`
+      ).join(``);
+
+      selAcid.value = appState.gammaAcidId;
+      selBase.value = appState.gammaBaseId;
+    }
+
+    function loadGammaPreset(kind) {
+      const selAcid = document.getElementById(`select-acid-1`);
+      const selBase = document.getElementById(`select-base-2`);
+      if (!selAcid || !selBase) return;
+      if (kind === `hclo_hco2`) {
+        selAcid.value = `hclo`;
+        selBase.value = `hco2h`;
+      } else if (kind === `total_seuil`) {
+        selAcid.value = `hco2h`;
+        selBase.value = `nh4`;
+      }
+      appState.verified.gammaTested = true;
+      updateGammaLab();
+    }
+
+    let svgClickRole = `acid`;
+
+    function setSvgClickRole(role) {
+      svgClickRole = role === `base` ? `base` : `acid`;
+      const aBtn = document.getElementById(`role-acid-btn`);
+      const bBtn = document.getElementById(`role-base-btn`);
+      if (aBtn && bBtn) {
+        aBtn.className = svgClickRole === `acid` ? `btn btn--small btn--active` : `btn btn--small btn--secondary`;
+        bBtn.className = svgClickRole === `base` ? `btn btn--small btn--active` : `btn btn--small btn--secondary`;
+      }
+    }
+
+    function selectCoupleFromSvg(coupleId) {
+      const selAcid = document.getElementById(`select-acid-1`);
+      const selBase = document.getElementById(`select-base-2`);
+      if (!selAcid || !selBase) return;
+      if (svgClickRole === `acid`) {
+        selAcid.value = coupleId;
+      } else {
+        selBase.value = coupleId;
+      }
+      appState.verified.gammaTested = true;
+      updateGammaLab();
+    }
+
+    function updateGammaLab(skipPersist) {
+      const selAcid = document.getElementById(`select-acid-1`);
+      const selBase = document.getElementById(`select-base-2`);
+      if (!selAcid || !selBase) return;
+
+      appState.gammaAcidId = selAcid.value;
+      appState.gammaBaseId = selBase.value;
+
+      const c1 = COUPLES.find(c => c.id === appState.gammaAcidId) || COUPLES[5];
+      const c2 = COUPLES.find(c => c.id === appState.gammaBaseId) || COUPLES[3];
+
+      const dpka = c2.pka - c1.pka;
+      const kVal = Math.pow(10, dpka);
+
+      const eqEl = document.getElementById(`gamma-equation-display`);
+      if (eqEl) {
+        const arrow = kVal >= 1e4 ? `⟶` : `⇌`;
+        eqEl.innerHTML = `${c1.acidHtml} + ${c2.baseHtml} ${arrow} ${c1.baseHtml} + ${c2.acidHtml}`;
+      }
+
+      const dpkaEl = document.getElementById(`gamma-dpka`);
+      if (dpkaEl) dpkaEl.textContent = fmtFr(dpka, 2);
+
+      const orderNote = document.getElementById(`gamma-order-note`);
+      if (orderNote) {
+        if (Math.abs(dpka) < 0.01) orderNote.textContent = `Même couple : équilibre neutre (K = 1)`;
+        else if (dpka > 0) orderNote.textContent = `pKₐ₁ < pKₐ₂ : γ dans le sens direct`;
+        else orderNote.textContent = `pKₐ₁ > pKₐ₂ : sens inverse favorisé`;
+      }
+
+      const kEl = document.getElementById(`gamma-k`);
+      if (kEl) kEl.innerHTML = fmtSciHtml(kVal, 2);
+
+      const vEl = document.getElementById(`gamma-verdict`);
+      const vSub = document.getElementById(`gamma-verdict-sub`);
+      if (vEl && vSub) {
+        if (kVal >= 1e4) {
+          vEl.textContent = `Quasi totale`;
+          vSub.textContent = `K ≥ 10⁴ (ΔpKₐ ≥ 4, règle de l'Ex. 3)`;
+          vSub.className = `stat-delta stat-delta--pos`;
+        } else if (kVal > 1e-4) {
+          vEl.textContent = `Équilibre limité`;
+          vSub.textContent = kVal >= 1 ? `Sens direct majoritaire` : `Sens inverse majoritaire`;
+          vSub.className = `stat-delta stat-delta--blue`;
+        } else {
+          vEl.textContent = `Quasi nulle (direct)`;
+          vSub.textContent = `Sens inverse quasi total (K ≤ 10⁻⁴)`;
+          vSub.className = `stat-delta`;
+        }
+      }
+
+      renderPkaScaleSvg(c1, c2, dpka);
+      if (!skipPersist) persistState();
+    }
+
+    function renderPkaScaleSvg(c1, c2, dpka) {
+      const svg = document.getElementById(`pka-scale-svg`);
+      if (!svg) return;
+
+      const W = 920;
+      const padL = 50;
+      const padR = 50;
+      const minPka = -4;
+      const maxPka = 16.5;
+      const xOf = pka => padL + ((pka - minPka) / (maxPka - minPka)) * (W - padL - padR);
+      const yAxis = 152;
+
+      let html = ``;
+
+      /* Zone de l'eau (0 à 14) et seuil Ex 3 */
+      const x0 = xOf(0);
+      const x14 = xOf(14);
+      html += `<rect x="${x0}" y="${yAxis - 6}" width="${x14 - x0}" height="12" fill="var(--surface-container-low)"></rect>`;
+
+      /* Graduations */
+      for (let t = -4; t <= 16; t += 2) {
+        const tx = xOf(t);
+        html += `<line x1="${tx}" y1="${yAxis - 5}" x2="${tx}" y2="${yAxis + 5}" class="baseline"></line>`;
+        html += `<text x="${tx}" y="${yAxis + 20}" text-anchor="middle" class="axis-tick">${t}</text>`;
+      }
+
+      /* Axe horizontal principal */
+      html += `<line x1="${padL}" y1="${yAxis}" x2="${W - padR}" y2="${yAxis}" class="baseline"></line>`;
+      html += `<text x="${padL}" y="${yAxis + 142}" class="axis-tick">← Acides forts (pKₐ &lt; 0)</text>`;
+      html += `<text x="${W - padR}" y="${yAxis + 142}" text-anchor="end" class="axis-tick">Bases fortes (pKₐ &gt; 14) →</text>`;
+
+      /* Arc du Gamma entre c1 (acide) et c2 (base) */
+      const xAcid = xOf(c1.pka);
+      const xBase = xOf(c2.pka);
+      if (c1.id !== c2.id) {
+        const midX = (xAcid + xBase) / 2;
+        const arcColor = dpka >= 0 ? `var(--data-1)` : `var(--data-2)`;
+        const arcH = Math.max(42, Math.min(92, Math.abs(xBase - xAcid) * 0.24));
+        html += `<path d="M ${xAcid} ${yAxis - 10} Q ${midX} ${yAxis - 10 - arcH} ${xBase} ${yAxis - 10}" fill="none" stroke="${arcColor}" stroke-width="2.5" stroke-dasharray="${dpka >= 0 ? `none` : `5 4`}"></path>`;
+        const labelTxt = dpka >= 0 ? `Sens direct (ΔpKₐ = +${fmtFr(dpka, 2)})` : `Sens inverse favorisé (ΔpKₐ = ${fmtFr(dpka, 2)})`;
+        html += `<text x="${midX}" y="${yAxis - 20 - arcH * 0.55}" text-anchor="middle" class="${dpka >= 0 ? `label-story` : `label-compare`}">${labelTxt}</text>`;
+      }
+
+      /* Positionnement décalé verticalement pour éviter tout chevauchement (ex: HBO2 3,7 vs HCO2H 3,74) */
+      const offsets = {
+        hno3: -52,
+        h3o: 56,
+        hbo2: 52,
+        hco2h: -52,
+        ch3cooh: 96,
+        hclo: -52,
+        nh4: 56,
+        c6h5oh: -94,
+        h2o: -52
+      };
+
+      COUPLES.forEach(c => {
+        const cx = xOf(c.pka);
+        const isSelAcid = c.id === c1.id;
+        const isSelBase = c.id === c2.id;
+        const dy = offsets[c.id] || -50;
+        const labelY = yAxis + dy;
+
+        let dotFill = `var(--on-surface-variant)`;
+        let textFill = `var(--on-surface-variant)`;
+        let strokeW = 1;
+        if (c.group === `story` || isSelAcid) {
+          dotFill = `var(--data-1)`;
+          textFill = `var(--tertiary)`;
+          strokeW = 2;
+        }
+        if (c.group === `compare` || isSelBase) {
+          dotFill = `var(--data-2)`;
+          textFill = `var(--secondary)`;
+          strokeW = 2;
+        }
+        if (isSelAcid) {
+          dotFill = `var(--data-1)`;
+          textFill = `var(--tertiary)`;
+        }
+
+        html += `<line x1="${cx}" y1="${yAxis}" x2="${cx}" y2="${labelY + (dy < 0 ? 12 : -14)}" stroke="${dotFill}" stroke-width="${strokeW}" stroke-opacity="0.7"></line>`;
+        html += `<g class="couple-pill-btn" tabindex="0" role="button" aria-label="Sélectionner ${c.acid}/${c.base}" onclick="selectCoupleFromSvg('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCoupleFromSvg('${c.id}');}">`;
+        html += `<circle cx="${cx}" cy="${yAxis}" r="${isSelAcid || isSelBase ? 6.5 : 4.5}" fill="${dotFill}" stroke="var(--background)" stroke-width="1.5"></circle>`;
+        html += `<text x="${cx}" y="${labelY}" text-anchor="middle" fill="${textFill}" style="font-family:var(--font-label);font-size:11.5px;font-weight:${isSelAcid || isSelBase ? 700 : 500};">${c.acid}/${c.base}</text>`;
+        html += `<text x="${cx}" y="${labelY + 13}" text-anchor="middle" class="axis-tick">${fmtFr(c.pka, 2)}</text>`;
+        html += `</g>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    /* ---------------- CHAPITRE II : SIMULATEUR TAU_F ---------------- */
+    function computeDissociation(C, pka) {
+      const ka = Math.pow(10, -pka);
+      /* Équation exacte [H3O+]^2 + Ka*[H3O+] - Ka*C = 0 (pour pH < 6,5) + correction eau */
+      let h3o = (-ka + Math.sqrt(ka * ka + 4 * ka * C)) / 2;
+      if (h3o < 1e-7) {
+        h3o = Math.max(h3o, 1e-7);
+      }
+      const tau = Math.min(1, h3o / C);
+      const ph = -Math.log10(h3o);
+      return { ka, h3o, tau, ph };
+    }
+
+    function syncConcFromSlider(expVal) {
+      const c = Math.pow(10, parseFloat(expVal));
+      const input = document.getElementById(`sim-c-input`);
+      if (input) input.value = c < 0.001 ? c.toFixed(4) : Number(c.toFixed(4));
+      appState.simC = c;
+      updateSimulator();
+    }
+
+    function syncConcFromInput(val) {
+      let c = parseFloat(val);
+      if (!Number.isFinite(c) || c <= 0) return;
+      c = Math.max(0.0001, Math.min(1, c));
+      const slider = document.getElementById(`sim-c-slider`);
+      if (slider) slider.value = Math.log10(c);
+      appState.simC = c;
+      updateSimulator();
+    }
+
+    function syncPkaFromSlider(val) {
+      const pka = parseFloat(val);
+      const input = document.getElementById(`sim-pka-input`);
+      if (input) input.value = pka.toFixed(2);
+      appState.simPka = pka;
+      updateSimulator();
+    }
+
+    function syncPkaFromInput(val) {
+      let pka = parseFloat(val);
+      if (!Number.isFinite(pka)) return;
+      pka = Math.max(-3, Math.min(12, pka));
+      const slider = document.getElementById(`sim-pka-slider`);
+      if (slider) slider.value = pka;
+      appState.simPka = pka;
+      updateSimulator();
+    }
+
+    function loadSimPreset(c, pka, skipPersist) {
+      appState.simC = c;
+      appState.simPka = pka;
+      const cSlider = document.getElementById(`sim-c-slider`);
+      const cInput = document.getElementById(`sim-c-input`);
+      const pSlider = document.getElementById(`sim-pka-slider`);
+      const pInput = document.getElementById(`sim-pka-input`);
+      if (cSlider) cSlider.value = Math.log10(c);
+      if (cInput) cInput.value = c;
+      if (pSlider) pSlider.value = pka;
+      if (pInput) pInput.value = pka;
+      updateSimulator(skipPersist);
+    }
+
+    function updateSimulator(skipPersist) {
+      const res = computeDissociation(appState.simC, appState.simPka);
+      const phEl = document.getElementById(`sim-ph`);
+      const h3oEl = document.getElementById(`sim-h3o`);
+      const tauEl = document.getElementById(`sim-tau`);
+      const tauBar = document.getElementById(`sim-tau-bar`);
+      const kaEl = document.getElementById(`sim-ka`);
+      const natEl = document.getElementById(`sim-nature`);
+
+      if (phEl) phEl.textContent = fmtFr(res.ph, 2);
+      if (h3oEl) h3oEl.innerHTML = `[H<sub>3</sub>O<sup>+</sup>]<sub>f</sub> = ${fmtSciHtml(res.h3o, 2)} mol·L<sup>−1</sup>`;
+      if (tauEl) tauEl.textContent = `${fmtFr(res.tau * 100, res.tau < 0.01 ? 2 : 1)} %`;
+      if (tauBar) tauBar.style.width = `${Math.max(1, Math.min(100, res.tau * 100)).toFixed(1)}%`;
+      if (kaEl) kaEl.innerHTML = fmtSciHtml(res.ka, 2);
+      if (natEl) {
+        if (res.tau >= 0.99) natEl.textContent = `Acide fort (dissociation quasi totale)`;
+        else if (res.tau >= 0.05) natEl.textContent = `Acide faible modérément dissocié`;
+        else natEl.textContent = `Acide faible très peu dissocié`;
+      }
+
+      renderTauCurveSvg(appState.simC, appState.simPka);
+      if (!skipPersist) persistState();
+    }
+
+    function renderTauCurveSvg(activeC, activePka) {
+      const svg = document.getElementById(`tau-curve-svg`);
+      if (!svg) return;
+
+      const W = 920;
+      const H = 290;
+      const padL = 56;
+      const padR = 115;
+      const padT = 26;
+      const padB = 42;
+      const minPka = -3;
+      const maxPka = 12;
+
+      const xOf = pka => padL + ((pka - minPka) / (maxPka - minPka)) * (W - padL - padR);
+      const yOf = tauPct => padT + (1 - tauPct / 100) * (H - padT - padB);
+
+      let html = ``;
+
+      /* Gridlines horizontales */
+      [0, 25, 50, 75, 100].forEach(pct => {
+        const y = yOf(pct);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="${pct === 0 ? `baseline` : `gridline`}"></line>`;
+        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="axis-tick">${pct}%</text>`;
+      });
+
+      /* Ticks X */
+      for (let p = -2; p <= 12; p += 2) {
+        const x = xOf(p);
+        html += `<text x="${x}" y="${H - padB + 18}" text-anchor="middle" class="axis-tick">${p}</text>`;
+      }
+      html += `<text x="${(padL + W - padR) / 2}" y="${H - 4}" text-anchor="middle" class="axis-tick">pKₐ du monoacide</text>`;
+
+      /* Courbes de référence grises */
+      const refConcs = [
+        { c: 0.1, label: `C = 10⁻¹` },
+        { c: 0.01, label: `C = 10⁻²` },
+        { c: 0.001, label: `C = 10⁻³` }
+      ];
+
+      refConcs.forEach(ref => {
+        let d = ``;
+        for (let p = minPka; p <= maxPka; p += 0.25) {
+          const r = computeDissociation(ref.c, p);
+          const x = xOf(p);
+          const y = yOf(r.tau * 100);
+          d += (p === minPka ? `M` : `L`) + ` ${x.toFixed(1)} ${y.toFixed(1)} `;
+        }
+        html += `<path d="${d}" class="series-context"></path>`;
+        const endR = computeDissociation(ref.c, 2.5);
+        html += `<text x="${xOf(2.5) + 6}" y="${yOf(endR.tau * 100)}" class="axis-tick">${ref.label}</text>`;
+      });
+
+      /* Courbe active (story orange) */
+      let activeD = ``;
+      for (let p = minPka; p <= maxPka; p += 0.2) {
+        const r = computeDissociation(activeC, p);
+        const x = xOf(p);
+        const y = yOf(r.tau * 100);
+        activeD += (p === minPka ? `M` : `L`) + ` ${x.toFixed(1)} ${y.toFixed(1)} `;
+      }
+      html += `<path d="${activeD}" class="series-story"></path>`;
+      html += `<text x="${W - padR + 8}" y="${yOf(computeDissociation(activeC, maxPka).tau * 100) + 4}" class="label-story">C = ${fmtSciHtml(activeC, 1).replace(/<[^>]+>/g, ``)}</text>`;
+
+      /* Repères HCO2H (story) et HClO (compare) sur la concentration active */
+      const ptFormic = computeDissociation(activeC, 3.74);
+      const ptHclo = computeDissociation(activeC, 7.50);
+      const fx = xOf(3.74);
+      const fy = yOf(ptFormic.tau * 100);
+      const cx = xOf(7.50);
+      const cy = yOf(ptHclo.tau * 100);
+
+      html += `<circle cx="${fx}" cy="${fy}" r="5.5" class="series-story-end"></circle>`;
+      html += `<line x1="${fx}" y1="${fy}" x2="${fx + 18}" y2="${fy - 18}" class="svg-leader"></line>`;
+      html += `<text x="${fx + 22}" y="${fy - 20}" class="label-story">HCO₂H (${fmtFr(ptFormic.tau * 100, 1)}%)</text>`;
+
+      html += `<circle cx="${cx}" cy="${cy}" r="5.5" class="series-compare-end"></circle>`;
+      html += `<line x1="${cx}" y1="${cy}" x2="${cx + 10}" y2="${cy - 26}" class="svg-leader"></line>`;
+      html += `<text x="${cx + 12}" y="${cy - 30}" class="label-compare">HClO (${fmtFr(ptHclo.tau * 100, 2)}%)</text>`;
+
+      /* Curseur pKa actif */
+      const curRes = computeDissociation(activeC, activePka);
+      const curX = xOf(activePka);
+      const curY = yOf(curRes.tau * 100);
+      html += `<circle cx="${curX}" cy="${curY}" r="7" fill="none" stroke="var(--on-surface)" stroke-width="2"></circle>`;
+
+      svg.innerHTML = html;
+    }
+
+    /* ---------------- EXERCICE 1 ---------------- */
+    function checkEx1Part1() {
+      const niEl = document.getElementById(`ex1-ni`);
+      const xfEl = document.getElementById(`ex1-xf`);
+      const tauEl = document.getElementById(`ex1-tau`);
+      const ka1El = document.getElementById(`ex1-ka1`);
+      const fb = document.getElementById(`fb-ex1-1`);
+      const badge = document.getElementById(`badge-ex1-table`);
+      if (!niEl || !xfEl || !tauEl || !ka1El || !fb || !badge) return;
+
+      appState.inputs.ex1Ni = niEl.value;
+      appState.inputs.ex1Xf = xfEl.value;
+      appState.inputs.ex1Tau = tauEl.value;
+      appState.inputs.ex1Ka1 = ka1El.value;
+
+      const ni = parseSciInput(niEl.value);
+      const xf = parseSciInput(xfEl.value);
+      const tau = parseSciInput(tauEl.value);
+      const ka1 = parseSciInput(ka1El.value);
+
+      const errors = [];
+      if (!(Math.abs(ni - 1e-3) <= 5e-5)) errors.push(`n<sub>i</sub> = C·V = 10⁻³ mol`);
+      if (!(Math.abs(xf - 1.4125e-4) <= 1e-5)) errors.push(`x<sub>f</sub> ≈ 1,41 × 10⁻⁴ mol`);
+      if (!(Math.abs(tau - 0.14125) <= 0.015)) errors.push(`τ<sub>f</sub> ≈ 0,141 (soit 14,1 %)`);
+      if (!(Math.abs(ka1 - 2.32e-4) <= 2e-5)) errors.push(`K<sub>a1</sub> ≈ 2,32 × 10⁻⁴`);
+
+      fb.classList.add(`visible`);
+      if (errors.length === 0) {
+        fb.className = `feedback-box visible feedback-box--ok`;
+        fb.innerHTML = `Exact. Vous retrouvez bien n<sub>i</sub> = 10⁻³ mol, x<sub>f</sub> ≈ 1,41 × 10⁻⁴ mol, τ<sub>f</sub> ≈ 14,1 % et K<sub>a1</sub> ≈ 2,32 × 10⁻⁴.`;
+        badge.className = `status-tag status-tag--ok`;
+        badge.textContent = `Validé`;
+        appState.verified.ex1p1 = true;
+      } else {
+        fb.className = `feedback-box visible feedback-box--err`;
+        fb.innerHTML = `À revoir : ${errors.join(` · `)}. Accepte la notation scientifique (ex. <code>1.41e-4</code>).`;
+        badge.className = `status-tag status-tag--err`;
+        badge.textContent = `Incomplet`;
+      }
+      persistState();
+    }
+
+    function checkEx1Part2() {
+      const ka2El = document.getElementById(`ex1-ka2`);
+      const stEl = document.getElementById(`ex1-stronger`);
+      const fb = document.getElementById(`fb-ex1-2`);
+      const badge = document.getElementById(`badge-ex1-2`);
+      if (!ka2El || !stEl || !fb || !badge) return;
+
+      appState.inputs.ex1Ka2 = ka2El.value;
+      appState.inputs.ex1Stronger = stEl.value;
+
+      const ka2 = parseSciInput(ka2El.value);
+      const okKa2 = Math.abs(ka2 - 3.17e-8) <= 3e-9;
+      const okSt = stEl.value === `hco2h`;
+
+      fb.classList.add(`visible`);
+      if (okKa2 && okSt) {
+        fb.className = `feedback-box visible feedback-box--ok`;
+        fb.innerHTML = `Exact. K<sub>a2</sub> ≈ 3,17 × 10⁻⁸ &lt; K<sub>a1</sub>, donc HCO₂H est plus fort que HClO.`;
+        badge.className = `status-tag status-tag--ok`;
+        badge.textContent = `Validé`;
+        appState.verified.ex1p2 = true;
+      } else {
+        fb.className = `feedback-box visible feedback-box--err`;
+        fb.innerHTML = `${!okKa2 ? `Vérifiez K<sub>a2</sub> = (10⁻⁴·⁷⁵)² / (10⁻² − 10⁻⁴·⁷⁵) ≈ 3,17 × 10⁻⁸. ` : ``}${!okSt ? `Comparez pH₁ = 2,85 et pH₂ = 4,75 à même concentration.` : ``}`;
+        badge.className = `status-tag status-tag--err`;
+        badge.textContent = `À corriger`;
+      }
+      persistState();
+    }
+
+    /* ---------------- EXERCICE 2 ---------------- */
+    function checkEx2Couples() {
+      const i1 = document.getElementById(`c-nh4`);
+      const i2 = document.getElementById(`c-ch3coo`);
+      const i3 = document.getElementById(`c-oh`);
+      const i4 = document.getElementById(`c-nh2`);
+      const fb = document.getElementById(`fb-ex2-couples`);
+      const badge = document.getElementById(`badge-ex2-couples`);
+      if (!i1 || !i2 || !i3 || !i4 || !fb || !badge) return;
+
+      appState.inputs.cNh4 = i1.value;
+      appState.inputs.cCh3coo = i2.value;
+      appState.inputs.cOh = i3.value;
+      appState.inputs.cNh2 = i4.value;
+
+      const ok1 = normChemInput(i1.value) === `NH4+`;
+      const ok2 = [`CH3CO2-`, `CH3COO-`].includes(normChemInput(i2.value));
+      const ok3 = [`OH-`, `HO-`].includes(normChemInput(i3.value));
+      const ok4 = normChemInput(i4.value) === `NH2-`;
+
+      fb.classList.add(`visible`);
+      if (ok1 && ok2 && ok3 && ok4) {
+        fb.className = `feedback-box visible feedback-box--ok`;
+        fb.innerHTML = `Parfait ! Les quatre couples sont exacts, y compris le caractère ampholyte de NH<sub>3</sub> dans (NH<sub>3</sub> / NH<sub>2</sub><sup>−</sup>).`;
+        badge.className = `status-tag status-tag--ok`;
+        badge.textContent = `Validé`;
+        appState.verified.ex2couples = true;
+      } else {
+        const wrong = [];
+        if (!ok1) wrong.push(`couple 1 : ajoutez H⁺ à NH₃`);
+        if (!ok2) wrong.push(`couple 2 : retirez H⁺ à CH₃CO₂H`);
+        if (!ok3) wrong.push(`couple 3 : retirez H⁺ à H₂O`);
+        if (!ok4) wrong.push(`couple 4 : NH₃ perd H⁺ pour former NH₂⁻`);
+        fb.className = `feedback-box visible feedback-box--err`;
+        fb.innerHTML = `À revoir : ${wrong.join(` ; `)}.`;
+        badge.className = `status-tag status-tag--err`;
+        badge.textContent = `À corriger`;
+      }
+      persistState();
+    }
+
+    function syncMixFromSlider(val) {
+      const y = parseFloat(val);
+      const input = document.getElementById(`mix-y-input`);
+      if (input) input.value = y.toFixed(2);
+      appState.mixY = y;
+      updateMixLab();
+    }
+
+    function syncMixFromInput(val) {
+      let y = parseFloat(val);
+      if (!Number.isFinite(y)) return;
+      y = Math.max(0, Math.min(10, y));
+      const slider = document.getElementById(`mix-y-slider`);
+      if (slider) slider.value = y;
+      appState.mixY = y;
+      updateMixLab();
+    }
+
+    function setMixY(yMmol, skipPersist) {
+      appState.mixY = yMmol;
+      const slider = document.getElementById(`mix-y-slider`);
+      const input = document.getElementById(`mix-y-input`);
+      if (slider) slider.value = yMmol;
+      if (input) input.value = yMmol.toFixed(3);
+      if (!skipPersist && Math.abs(yMmol - 9.856) < 0.05) {
+        appState.verified.mixEqVisited = true;
+      }
+      updateMixLab(skipPersist);
+    }
+
+    function updateMixLab(skipPersist) {
+      const y = appState.mixY * 1e-3; /* conversion mmol/L -> mol/L */
+      const react = 1e-3 + y;
+      const prod = Math.max(0, 1e-2 - y);
+      const qr = (prod * prod) / (react * react);
+      const K = 1.75e-4;
+
+      const reactEl = document.getElementById(`mix-react`);
+      const prodEl = document.getElementById(`mix-prod`);
+      const qrEl = document.getElementById(`mix-qr`);
+      const statusEl = document.getElementById(`mix-qr-status`);
+      const badgeEl = document.getElementById(`badge-ex2-eq`);
+
+      if (reactEl) reactEl.innerHTML = `${fmtSciHtml(react, 2)} mol·L<sup>−1</sup>`;
+      if (prodEl) prodEl.innerHTML = `${fmtSciHtml(prod, 2)} mol·L<sup>−1</sup>`;
+      if (qrEl) qrEl.innerHTML = fmtSciHtml(qr, 2);
+
+      if (!skipPersist && Math.abs(y - 9.856e-3) < 6e-5) {
+        appState.verified.mixEqVisited = true;
+      }
+
+      if (statusEl && badgeEl) {
+        if (Math.abs(qr - K) / K < 0.15) {
+          statusEl.textContent = `Qᵣ ≈ K : équilibre chimique atteint`;
+          statusEl.className = `stat-delta stat-delta--pos`;
+          badgeEl.className = `status-tag status-tag--ok`;
+          badgeEl.textContent = `Équilibre atteint`;
+        } else if (qr > K) {
+          statusEl.textContent = `Qᵣ > K : évolution vers la gauche (sens inverse)`;
+          statusEl.className = `stat-delta`;
+        } else {
+          statusEl.textContent = `Qᵣ < K : évolution vers la droite (dépassement)`;
+          statusEl.className = `stat-delta stat-delta--blue`;
+        }
+      }
+
+      renderMixEqSvg(appState.mixY);
+      if (!skipPersist) persistState();
+    }
+
+    function renderMixEqSvg(yMmol) {
+      const svg = document.getElementById(`mix-eq-svg`);
+      if (!svg) return;
+
+      const W = 920;
+      const H = 270;
+      const padL = 64;
+      const padR = 130;
+      const padT = 22;
+      const padB = 42;
+
+      const xOf = ym => padL + (ym / 10) * (W - padL - padR);
+      const yOf = mmol => padT + (1 - mmol / 11.5) * (H - padT - padB);
+
+      let html = ``;
+
+      /* Gridlines */
+      [0, 2, 4, 6, 8, 10].forEach(m => {
+        const y = yOf(m);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="${m === 0 ? `baseline` : `gridline`}"></line>`;
+        html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="axis-tick">${m} mM</text>`;
+      });
+
+      [0, 2, 4, 6, 8, 9.856].forEach(ym => {
+        const x = xOf(ym);
+        html += `<text x="${x}" y="${H - padB + 18}" text-anchor="middle" class="axis-tick">${ym === 9.856 ? `9,86 (éq)` : ym}</text>`;
+      });
+      html += `<text x="${(padL + W - padR) / 2}" y="${H - 4}" text-anchor="middle" class="axis-tick">Avancement inverse y (mmol·L⁻¹)</text>`;
+
+      /* Ligne verticale d'équilibre */
+      const xEq = xOf(9.856);
+      html += `<line x1="${xEq}" y1="${padT}" x2="${xEq}" y2="${yOf(0)}" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="4 4"></line>`;
+
+      /* Droite descendante [ClO-] = [HCO2H] = 10 - y */
+      html += `<line x1="${xOf(0)}" y1="${yOf(10)}" x2="${xOf(10)}" y2="${yOf(0)}" class="series-story"></line>`;
+      /* Droite montante [HClO] = [HCO2-] = 1 + y */
+      html += `<line x1="${xOf(0)}" y1="${yOf(1)}" x2="${xOf(10)}" y2="${yOf(11)}" class="series-compare"></line>`;
+
+      html += `<text x="${xOf(10) + 8}" y="${yOf(11) + 4}" class="label-compare">[HClO] = [HCO₂⁻]</text>`;
+      html += `<text x="${xOf(10) + 8}" y="${yOf(0) + 4}" class="label-story">[ClO⁻] = [HCO₂H]</text>`;
+
+      /* Points actifs */
+      const curX = xOf(yMmol);
+      const curReactY = yOf(1 + yMmol);
+      const curProdY = yOf(Math.max(0, 10 - yMmol));
+
+      html += `<line x1="${curX}" y1="${padT}" x2="${curX}" y2="${yOf(0)}" stroke="var(--on-surface)" stroke-width="1"></line>`;
+      html += `<circle cx="${curX}" cy="${curReactY}" r="5.5" class="series-compare-end"></circle>`;
+      html += `<circle cx="${curX}" cy="${curProdY}" r="5.5" class="series-story-end"></circle>`;
+
+      svg.innerHTML = html;
+    }
+
+    /* ---------------- EXERCICE 3 : CLASSEMENT ---------------- */
+    function renderRankList() {
+      const list = document.getElementById(`acid-rank-list`);
+      if (!list) return;
+      list.innerHTML = appState.rankOrder.map((id, idx) => {
+        const info = EX3_ACID_LABELS[id];
+        return `
+          <li class="rank-item">
+            <span class="rank-pos">${idx + 1}.</span>
+            <span><span class="mono-inline">${info.name}</span> <span class="axis-tick">(pK<sub>a</sub> = ${info.pka})</span></span>
+            <div class="rank-controls">
+              <button type="button" class="btn btn--secondary btn--small" onclick="moveAcidRank(${idx}, -1)" ${idx === 0 ? `disabled` : ``} aria-label="Monter ${id}">Monter ↑</button>
+              <button type="button" class="btn btn--secondary btn--small" onclick="moveAcidRank(${idx}, 1)" ${idx === appState.rankOrder.length - 1 ? `disabled` : ``} aria-label="Descendre ${id}">Descendre ↓</button>
+            </div>
+          </li>
+        `;
+      }).join(``);
+    }
+
+    function moveAcidRank(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= appState.rankOrder.length) return;
+      const arr = [...appState.rankOrder];
+      const tmp = arr[idx];
+      arr[idx] = arr[target];
+      arr[target] = tmp;
+      appState.rankOrder = arr;
+      renderRankList();
+      persistState();
+    }
+
+    function checkEx3Ranking() {
+      const fb = document.getElementById(`fb-ex3-rank`);
+      const badge = document.getElementById(`badge-ex3-rank`);
+      if (!fb || !badge) return;
+
+      const isOk = appState.rankOrder.every((id, i) => id === CORRECT_RANK_ORDER[i]);
+      fb.classList.add(`visible`);
+      if (isOk) {
+        fb.className = `feedback-box visible feedback-box--ok`;
+        fb.innerHTML = `Exact ! De l’acide le plus faible (pK<sub>a</sub> = 10) à l’acide fort (pK<sub>a</sub> = −3) : C<sub>6</sub>H<sub>5</sub>OH &lt; NH<sub>4</sub><sup>+</sup> &lt; CH<sub>3</sub>COOH &lt; HBO<sub>2</sub> &lt; HNO<sub>3</sub>.`;
+        badge.className = `status-tag status-tag--ok`;
+        badge.textContent = `Validé`;
+        appState.verified.ex3rank = true;
+      } else {
+        fb.className = `feedback-box visible feedback-box--err`;
+        fb.innerHTML = `L’ordre est incorrect. Rappel : plus le pK<sub>a</sub> est élevé, plus l’acide est faible ; placez donc les pK<sub>a</sub> par ordre décroissant du haut vers le bas.`;
+        badge.className = `status-tag status-tag--err`;
+        badge.textContent = `À réordonner`;
+      }
+      persistState();
+    }
+
+    /* ---------------- TIROIRS & RESET ---------------- */
+    function toggleDrawer(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const open = el.classList.toggle(`open`);
+      if (btn) {
+        btn.textContent = open ? `Masquer le corrigé` : `Afficher le corrigé détaillé`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmer ?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Réinitialiser`;
+
+      appState = {
+        gammaAcidId: `hclo`,
+        gammaBaseId: `hco2h`,
+        simC: 0.01,
+        simPka: 3.74,
+        mixY: 0,
+        rankOrder: [...DEFAULT_RANK_ORDER],
+        inputs: {
+          ex1Ni: ``, ex1Xf: ``, ex1Tau: ``, ex1Ka1: ``, ex1Ka2: ``, ex1Stronger: ``,
+          cNh4: ``, cCh3coo: ``, cOh: ``, cNh2: ``
+        },
+        verified: {
+          ex1p1: false, ex1p2: false, ex2couples: false, ex3rank: false,
+          gammaTested: false, mixEqVisited: false
+        }
+      };
+
+      applySavedState(appState);
+      [`fb-ex1-1`, `fb-ex1-2`, `fb-ex2-couples`, `fb-ex3-rank`].forEach(fid => {
+        const fel = document.getElementById(fid);
+        if (fel) fel.classList.remove(`visible`);
+      });
+      persistState();
+    }
+
+    function applySavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      appState = {
+        gammaAcidId: saved.gammaAcidId || `hclo`,
+        gammaBaseId: saved.gammaBaseId || `hco2h`,
+        simC: Number.isFinite(saved.simC) ? saved.simC : 0.01,
+        simPka: Number.isFinite(saved.simPka) ? saved.simPka : 3.74,
+        mixY: Number.isFinite(saved.mixY) ? saved.mixY : 0,
+        rankOrder: Array.isArray(saved.rankOrder) && saved.rankOrder.length === 5 ? saved.rankOrder : [...DEFAULT_RANK_ORDER],
+        inputs: Object.assign({}, appState.inputs, saved.inputs || {}),
+        verified: Object.assign({}, appState.verified, saved.verified || {})
+      };
+
+      const mapInputs = [
+        [`ex1-ni`, `ex1Ni`], [`ex1-xf`, `ex1Xf`], [`ex1-tau`, `ex1Tau`], [`ex1-ka1`, `ex1Ka1`],
+        [`ex1-ka2`, `ex1Ka2`], [`ex1-stronger`, `ex1Stronger`],
+        [`c-nh4`, `cNh4`], [`c-ch3coo`, `cCh3coo`], [`c-oh`, `cOh`], [`c-nh2`, `cNh2`]
+      ];
+      mapInputs.forEach(([domId, key]) => {
+        const el = document.getElementById(domId);
+        if (el) el.value = appState.inputs[key] || ``;
+      });
+
+      const badgeMap = [
+        [`badge-ex1-table`, appState.verified.ex1p1, `Validé`, `À compléter`],
+        [`badge-ex1-2`, appState.verified.ex1p2, `Validé`, `À vérifier`],
+        [`badge-ex2-couples`, appState.verified.ex2couples, `Validé`, `À compléter`],
+        [`badge-ex3-rank`, appState.verified.ex3rank, `Validé`, `À ordonner`]
+      ];
+      badgeMap.forEach(([bid, ok, okTxt, defTxt]) => {
+        const b = document.getElementById(bid);
+        if (b) {
+          b.className = ok ? `status-tag status-tag--ok` : `status-tag`;
+          b.textContent = ok ? okTxt : defTxt;
+        }
+      });
+
+      populateGammaSelects();
+      loadSimPreset(appState.simC, appState.simPka, true);
+      setMixY(appState.mixY, true);
+      renderRankList();
+      updateGammaLab(true);
+      updateMasteryDisplay();
+    }
+
+    async function initApp() {
+      populateGammaSelects();
+      renderRankList();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) applySavedState(saved);
+        } catch (err) {
+          /* Démarrage sur les valeurs par défaut */
+        }
+      }
+
+      loadSimPreset(appState.simC, appState.simPka, true);
+      setMixY(appState.mixY, true);
+      updateGammaLab(true);
+      updateMasteryDisplay();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
